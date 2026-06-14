@@ -1,0 +1,65 @@
+{block title}{$size->name} - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-star"></i> {$size->name}</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-female"></i> <a n:href="Catalogue:default">Katalog</a></li>
+    <li><i class="fa fa-star"></i> <a n:href="Size:default">Velikosti</a></li>
+    <li class="active"><i class="fa fa-star"></i> Úprava velikosti</li>
+</ol>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	{form sizeForm}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-plus"></i> Úprava velikosti</h3>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{input name, class => form-control}
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="weddingDress">
+					{$form['weddingDress']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="bridesmaidDress">
+					{$form['bridesmaidDress']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="weddingOvercoat">
+					{$form['weddingOvercoat']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="bridesmaidOvercoat">
+					{$form['bridesmaidOvercoat']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="eveningDress">
+					{$form['eveningDress']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="weddingDressTailored">
+					{$form['weddingDressTailored']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<input n:name="send" class="btn btn-primary pull-right btn-lg">
+		</div>
+	</div>
+	{/form}
+</div>
+{/block}

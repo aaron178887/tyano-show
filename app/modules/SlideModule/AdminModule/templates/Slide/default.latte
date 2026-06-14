@@ -1,0 +1,73 @@
+{block title}Výpis slidů - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-map-o"></i> HP slidy</h1>
+<ol class="breadcrumb">
+	<li class="active"><i class="fa fa-map-o"></i> HP slidy</li>
+</ol>
+{/block}
+
+{block styles}
+	<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/menu.css"/>
+{/block}
+
+{block scripts}
+	<script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.nestable.js"></script>
+	<script>
+		$(document).ready(function () {
+
+			function setNestable(){
+				$('#nestable').nestable({
+					expandBtnHTML: '',
+					collapseBtnHTML: '',
+					maxDepth: 1,
+					group: 5
+				})
+						.on('change', function () {
+							var serialized = $(this).nestable('serialize');
+
+							$.nette.ajax({
+								url: {link reorder!},
+								data: { values: serialized}
+							})
+									.done(function () {
+										setNestable();
+									});
+
+						});
+			}
+			setNestable();
+
+		});
+	</script>
+{/block}
+
+{block content}
+
+	<div class="col-lg-12">
+
+		<div class="panel panel-primary" n:snippet="slides">
+			<div class="panel-heading">
+				<h3 class="panel-title"><i class="fa fa-fw fa-map-o"></i> HP slidy</h3>
+			</div>
+			<div class="panel-body">
+				{if !count($slides)}
+					<div class="alert alert-info"><i class="fa fa-fw fa-info"></i> Zatím žádné slidy.</div>
+				{/if}
+				<div class="dd" id="nestable">
+					<ol class="dd-list">
+						<li n:foreach="$slides as $slide" class="dd-item dd3-item" data-id="{$slide->id}">
+							<div class="dd-handle dd3-handle"></div>
+							<div class="dd3-content">
+								{$slide->name}
+								<a n:href="delete!, $slide->id" class="btn btn-danger btn-xs pull-right" style="margin-top: 8px; margin-left: 8px;" onclick="return confirm('Opravdu chcete odstranit tento slide?');"><i class="fa fa-fw fa-trash"></i> Smazat</a>
+								<a n:href="edit, $slide->id" class="btn btn-primary btn-xs pull-right" style="margin-top: 8px; margin-left: 8px;"><i class="fa fa-fw fa-pencil"></i> Upravit</a>
+							</div>
+						</li>
+					</ol>
+				</div>
+			</div>
+		</div>
+
+	</div>
+{/block}

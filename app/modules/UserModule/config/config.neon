@@ -1,0 +1,89 @@
+services:
+	-
+		class: CMS\Model\UserManager
+		setup:
+			- setSuperuser( %superuser% )
+	-
+		class: CMS\Model\RoleManager
+		setup:
+			- setResources
+			- setPermissions
+			- setClientModules
+
+	- CMS\Model\ResourceManager
+	- CMS\Model\PermissionManager
+	- CMS\Model\AuthorizatorFactory
+	authorizator: @CMS\Model\AuthorizatorFactory::create
+	-
+		class: CMS\AdminModule\DashboardWidgets\BaseCreateItem(%miniWidgets.userCreate%)
+		implement: CMS\AdminModule\DashboardWidgets\IUserCreateFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\UserList(%mediumWidgets.userList%)
+		implement: CMS\AdminModule\DashboardWidgets\IUserListFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\UserCount(%smallWidgets.userCount%)
+		implement: CMS\AdminModule\DashboardWidgets\IUserCountFactory
+
+parameters:
+	menu:
+		user:
+			name: Uživatelé
+			link: User:default
+			icon: fa-users
+			active: User:* | Role:*
+			order: 13
+			permission: [User, default]
+			submenu:
+				default:
+					name: Uživatelé
+					link: User:default
+					icon: fa-users
+					active: User:default
+				new:
+					name: Nový uživatel
+					link: User:new
+					icon: fa-plus
+					active: User:new
+				roleDefault:
+					name: Role
+					link: Role:default
+					icon: fa-sitemap
+					active: Role:default
+				roleNew:
+					name: Nová role
+					link: Role:new
+					icon: fa-plus
+					active: Role:new
+				permission:
+					name: Oprávnění
+					link: Permission:default
+					icon: fa-key
+					active: Permission:default
+
+	miniWidgets:
+		userCreate:
+			class: \CMS\AdminModule\DashboardWidgets\IUserCreateFactory
+			order: 5
+			link: User:new
+			icon: fa-user
+			panel: panel-info
+			text: Vytvořit uživatele
+
+	smallWidgets:
+		userCount:
+			class: \CMS\AdminModule\DashboardWidgets\IUserCountFactory
+			order: 5
+			link: User:default
+			linkParam:
+			panel: panel-info
+			icon: fa-user
+			text: Uživatelé
+			linkText: Zobrazit uživatelé
+
+	mediumWidgets:
+		userList:
+			class: \CMS\AdminModule\DashboardWidgets\IUserListFactory
+			order: 5
+			icon: fa-user
+			text: Nejnovější uživatelé
+			panel: panel-primary

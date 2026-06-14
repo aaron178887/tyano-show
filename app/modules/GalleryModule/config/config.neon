@@ -1,0 +1,125 @@
+services:
+	-
+		class: CMS\Model\GalleryManager
+		setup:
+			- setGalleryImages
+			- setImagesPath(%moduleParams.gallery.galleryPath%)
+			- setWatermarkPath(%moduleParams.gallery.watermark%)
+
+	- CMS\Model\GalleryImageManager
+	-
+		class: CMS\AdminModule\DashboardWidgets\BaseCreateItem(%miniWidgets.galleryCreate%)
+		implement: CMS\AdminModule\DashboardWidgets\IGalleryCreateFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\GalleryList(%mediumWidgets.galleryList%)
+		implement: CMS\AdminModule\DashboardWidgets\IGalleryListFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\GalleryCount(%smallWidgets.galleryCount%)
+		implement: CMS\AdminModule\DashboardWidgets\IGalleryCountFactory
+	- CMS\AdminModule\AssignItem\IGalleryAssignFactory
+	- CMS\AdminModule\MenuAssignable\GalleryAssignable
+	-
+		factory: CMS\FrontModule\Renderable\GalleryRenderer(%id%, %moduleParams.gallery.galleryPath%)
+		implement: CMS\FrontModule\Renderable\IGalleryRendererFactory
+		parameters: [id]
+	- CMS\FrontModule\Components\GallerySitemapItemProvider
+	-
+		class: CMS\AdminModule\Forms\GalleryForm
+		implement: CMS\AdminModule\Forms\IGalleryFormFactory
+
+parameters:
+	moduleParams:
+		gallery:
+			galleryPath: %UPLOADS_DIR%/gallery
+			watermark: %moduleParams.gallery.galleryPath%/watermark.png
+
+	frontFilterTable:
+		cs:
+			fotogalerie: Gallery
+
+	menu:
+		gallery:
+			name: Galerie
+			link: Gallery:default
+			icon: fa-picture-o
+			active: Gallery:*
+			order: 11
+			permission: [Gallery, default]
+			submenu:
+				default:
+					name: Galerie
+					link: Gallery:default
+					icon: fa-picture-o
+					active: Gallery:default
+				new:
+					name: Nová galerie
+					link: Gallery:new
+					icon: fa-plus
+					active: Gallery:new
+				watermark:
+					name: Vodoznak
+					link: Gallery:watermark
+					icon: fa-tag
+					active: Gallery:watermark
+
+	miniWidgets:
+		galleryCreate:
+			class: \CMS\AdminModule\DashboardWidgets\IGalleryCreateFactory
+			order: 3
+			link: Gallery:new
+			icon: fa-picture-o
+			panel: panel-danger
+			text: Vytvořit galerii
+
+	smallWidgets:
+		galleryCount:
+			class: \CMS\AdminModule\DashboardWidgets\IGalleryCountFactory
+			order: 3
+			link: Gallery:default
+			linkParam:
+			panel: panel-danger
+			icon: fa-picture-o
+			text: Galerie
+			linkText: Zobrazit galerie
+
+	mediumWidgets:
+		galleryList:
+			class: \CMS\AdminModule\DashboardWidgets\IGalleryListFactory
+			order: 3
+			icon: fa-picture-o
+			text: Nejnovější galerie
+			panel: panel-primary
+
+	assignItem:
+		gallery:
+			name: Galerie
+			class: \CMS\AdminModule\AssignItem\IGalleryAssignFactory
+			modalTitle: Přiřadit galerii
+			icon: fa-picture-o
+			order: 1
+
+	renderable:
+		gallery: \CMS\FrontModule\Renderable\IGalleryRendererFactory
+
+	menuAssignable:
+		gallery:
+			class: \CMS\AdminModule\MenuAssignable\GalleryAssignable
+			name: Galerie
+			description: Odkaz na galerii v systému.
+			icon: fa-picture-o
+			order: 3
+			isSelect: 1
+			link: Gallery:default
+			label: 'Vyberte galerii:'
+			editLink: Gallery:edit
+			editLabel: Upravit galerii
+
+	translate:
+		gallery:
+			name: 'varchar(255)'
+			slug: 'varchar(255)'
+			title: 'varchar(200)'
+			keywords: 'varchar(200)'
+			description: 'varchar(200)'
+		gallery_image:
+			description: 'varchar(500)'

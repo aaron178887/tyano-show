@@ -1,0 +1,96 @@
+{block title}Výpis menu - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-navicon"></i> Menu</h1>
+<ol class="breadcrumb">
+	<li class="active"><i class="fa fa-navicon"></i> Menu</li>
+</ol>
+{/block}
+
+{block styles}
+<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/menu.css"/>
+{/block}
+
+{block scripts}
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.nestable.js"></script>
+<script>
+	$(document).ready(function () {
+
+		function setNestable(){
+			{foreach $menuSections as $section => $menu}
+			$('#nestable-{$section}').nestable({
+				expandBtnHTML: '',
+				collapseBtnHTML: '',
+				maxDepth: {if isset($menu['maxDepth'])}{$menu['maxDepth']}{else}50{/if},
+				group: {$section + 5}
+			})
+			.on('change', function () {
+				var serialized = $(this).nestable('serialize');
+
+				$.nette.ajax({
+					url: {link reorder!},
+					data: { values: serialized, section: {$section}}
+				})
+				.done(function () {
+					setNestable();
+				});
+
+			});
+			{/foreach}
+
+		}
+		setNestable();
+
+	});
+</script>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+
+	{snippet menu}
+		{foreach $menuSections as $section => $menu}
+			{include menuSection, section => $section, label => $menu['label'], menu => $menu['menu']}
+		{/foreach}
+	{/snippet}
+
+</div>
+{/block}
+
+{block menuSection}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-navicon"></i> {$label}</h4>
+		</div>
+		<div class="panel-body">
+			{if !count($menu)}
+				<div class="alert alert-danger">V menu nejsou žádné položky!</div>
+			{else}
+				<div class="dd" id="nestable-{$section}">
+					<ol class="dd-list">
+						{block menu}
+							<li n:foreach="$menu as $menuItem" class="dd-item dd3-item" data-id="{$menuItem['id']}">
+								<div class="dd-handle dd3-handle"></div>
+								<div class="dd3-content">
+									{$menuItem['name']}
+									{if $menuItem['module'] && isset($presenter->menuAssignableModules[$menuItem['module']]['name'])}
+										<span class="badge alert-success" title="Typ odkazu">{$presenter->menuAssignableModules[$menuItem['module']]['name']}</span>
+									{/if}
+									{if !$menuItem['active']}
+										<span class="badge alert-danger">Neaktivní</span>
+									{/if}
+									<a n:if="$user->isAllowed('Menu', 'delete')" n:href="delete!, $menuItem['id']" n:class="btn, btn-danger, btn-xs, pull-right, count($menuItem['children']) ? disabled" style="margin-top: 8px; margin-left: 8px;"><i class="fa fa-fw fa-trash-o"></i> Smazat</a>
+									<a n:if="$user->isAllowed('Menu', 'edit')" n:href="Menu:edit, $menuItem['id']" class="btn btn-primary btn-xs pull-right" style="margin-top: 8px; margin-left: 8px;"><i class="fa fa-fw fa-pencil"></i> Upravit</a>
+									{ifset $presenter->menuAssignableModules[$menuItem['module']]['editLink']}<a n:href="$presenter->menuAssignableModules[$menuItem['module']]['editLink'], $menuItem['item_id']" class="btn btn-primary btn-xs pull-right" style="margin-top: 8px; margin-left: 8px;"><i class="fa fa-fw fa-wrench"></i> {$presenter->menuAssignableModules[$menuItem['module']]['editLabel']}</a>{/ifset}
+								</div>
+								<ol n:if="count($menuItem['children'])" class="dd-list">
+									{include menu, menu => $menuItem['children']}
+								</ol>
+							</li>
+						{/block}
+					</ol>
+				</div>
+			{/if}
+		</div>
+	</div>
+{/block}

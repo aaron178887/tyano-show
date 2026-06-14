@@ -1,0 +1,10 @@
+parameters:
+#	menu:
+#		dictionary:
+#			name: Slovník
+#			link: Dictionary:default
+#			icon: fa-language
+#			active: Dictionary:*
+#			order: 14
+#			submenu:
+#			permission: [Dictionary, default]

@@ -1,0 +1,28 @@
+<div class="modal fade bs-modal-lg" id="assignItemModal" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+				<h4 class="modal-title" id="myModalLabel"></h4>
+			</div>
+			<div class="modal-body">
+				{snippet assignItem}
+				{ifset $control['selected']}
+				{control selected}
+				{/ifset}
+				{/snippet}
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">Zavřit</button>
+				<button type="button" class="btn btn-primary" id="modalSelect">Vybrat</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<label>Přiřadit objekt k obsahu:</label>
+<div class="btn-group btn-group-justified">
+	{foreach $items as $key => $item}
+		<a class="btn btn-primary showModal" data-link="{link this, selected => $key}" data-title="{$item['modalTitle']}"><i class="fa fa-fw {$item['icon']}"></i> {$item['name']}</a>
+	{/foreach}
+</div>

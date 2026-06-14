@@ -1,0 +1,27 @@
+{block title}Nová galerie - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-picture-o"></i> Nová galerie</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-picture-o"></i> <a n:href="Gallery:default">Galerie</a></li>
+    <li class="active"><i class="fa fa-picture-o"></i> Nová galerie</li>
+</ol>
+{/block}
+
+{block styles}
+    {include datepickerCSS}
+{/block}
+
+{block scripts}
+{foreach $locales as $locale}
+    {control ajaxSlugGenerator-$locale}
+{/foreach}
+    {include datepickerJS}
+    {include imagesUpload}
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	{include '../../forms/galleryForm.latte'}
+</div>
+{/block}

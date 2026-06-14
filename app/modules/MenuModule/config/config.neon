@@ -1,0 +1,60 @@
+services:
+	- CMS\Model\MenuManager
+	-
+		class: CMS\FrontModule\Components\Menu(%section%, %menuAssignable%)
+		implement: CMS\FrontModule\Components\IMenuFactory
+		parameters: [section]
+	-
+		class: CMS\AdminModule\Forms\MenuForm
+		implement: CMS\AdminModule\Forms\IMenuFormFactory
+
+parameters:
+	menu:
+		menu:
+			name: Menu
+			link: Menu:default
+			icon: fa-navicon
+			active: Menu:*
+			order: 1
+			permission: [Menu, default]
+			submenu:
+				default:
+					name: Menu
+					link: Menu:default
+					icon: fa-navicon
+					active: Menu:default
+				new:
+					name: Nová položka
+					link: Menu:new
+					icon: fa-plus
+					active: Menu:new
+				mainpage:
+					name: Hlavní stránka
+					link: Menu:mainpage
+					icon: fa-home
+					active: Menu:mainpage
+
+	menuAssignable:
+		link:
+			name: Odkaz
+			description: Odkaz na externí stránku.
+			icon: fa-link
+			class: \CMS\MenuAssignable\LinkAssignable
+			order: 99998
+			isSelect: 0
+			link:
+			label: 'Zadejte odkaz:'
+
+		emptyLink:
+			name: Prázdný odkaz
+			description: 'Tento odkaz lze použít jako nadřazený odkaz, pod kterým budou další odkazy.'
+			icon: fa-level-down
+			class: \CMS\MenuAssignable\EmptyLinkAssignable
+			order: 99999
+			isSelect: 0
+			link:
+			label:
+
+	translate:
+		menu:
+			name: 'varchar(500)'

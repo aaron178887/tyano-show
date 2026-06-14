@@ -1,0 +1,134 @@
+services:
+	- CMS\Model\PageManager
+	- CMS\Model\CategoryManager
+	-
+		class: CMS\AdminModule\DashboardWidgets\BaseCreateItem(%miniWidgets.pageCreate%)
+		implement: CMS\AdminModule\DashboardWidgets\IPageCreateFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\PageList(%mediumWidgets.pageList%)
+		implement: CMS\AdminModule\DashboardWidgets\IPageListFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\PageCount(%smallWidgets.pageCount%)
+		implement: CMS\AdminModule\DashboardWidgets\IPageCountFactory
+	- CMS\AdminModule\MenuAssignable\PageAssignable
+	- CMS\AdminModule\MenuAssignable\CategoryAssignable
+	- CMS\FrontModule\Components\PageSitemapItemProvider
+	- CMS\FrontModule\Components\CategorySitemapItemProvider
+	-
+		class: CMS\AdminModule\Forms\PageForm
+		implement: CMS\AdminModule\Forms\IPageFormFactory
+	-
+		class: CMS\AdminModule\Forms\CategoryForm
+		implement: CMS\AdminModule\Forms\ICategoryFormFactory
+
+parameters:
+	moduleParams:
+		page:
+			generalTermsPath: %UPLOADS_DIR%/general-terms
+
+	frontFilterTable:
+		cs:
+			kategorie: Category
+
+	menu:
+		page:
+			name: Stránky
+			link: Page:default
+			icon: fa-file-text
+			active: Page:* | Category:*
+			order: 2
+			permission: [Page, default]
+			submenu:
+				default:
+					name: Stránky
+					link: Page:default
+					icon: fa-file-text
+					active: Page:default
+				new:
+					name: Nová stránka
+					link: Page:new
+					icon: fa-plus
+					active: Page:new
+				categories:
+					name: Kategorie
+					link: Category:default
+					icon: fa-cubes
+					active: Category:default
+				newCategory:
+					name: Nová kategorie
+					link: Category:new
+					icon: fa-plus
+					active: Category:new
+
+	miniWidgets:
+		pageCreate:
+			class: \CMS\AdminModule\DashboardWidgets\IPageCreateFactory
+			order: 1
+			link: Page:new
+			icon: fa-file-text
+			panel: panel-success
+			text: Vytvořit stránku
+
+	smallWidgets:
+		pageCount:
+			class: \CMS\AdminModule\DashboardWidgets\IPageCountFactory
+			order: 1
+			link: Page:default
+			linkParam:
+			panel: panel-success
+			icon: fa-file-text
+			text: Stránky
+			linkText: Zobrazit stránky
+
+	mediumWidgets:
+		pageList:
+			class: \CMS\AdminModule\DashboardWidgets\IPageListFactory
+			order: 1
+			icon: fa-file-text
+			text: Nejnovější stránky
+			panel: panel-primary
+
+	menuAssignable:
+		page:
+			class: \CMS\AdminModule\MenuAssignable\PageAssignable
+			name: Stránka
+			description: Odkaz na stránku v systému.
+			icon: fa-file
+			order: 1
+			isSelect: 1
+			link: Page:default
+			label: 'Vyberte stránku:'
+			editLink: Page:edit
+			editLabel: Upravit stránku
+		category:
+			class: \CMS\AdminModule\MenuAssignable\CategoryAssignable
+			name: Kategorie stránek
+			description: Odkaz na kategorii stránek v systému.
+			icon: fa-cubes
+			order: 2
+			isSelect: 1
+			link: Category:default
+			label: 'Vyberte kategorii:'
+			editLink: Category:edit
+			editLabel: Upravit kategorii
+
+	sitemap:
+		page:
+			class: CMS\FrontModule\Components\PageSitemapItemProvider
+			link: Page:default
+			nullLink: false
+
+	translate:
+		page:
+			name: 'varchar(255)'
+			slug: 'varchar(255)'
+			content: 'longtext'
+			title: 'varchar(200)'
+			keywords: 'varchar(200)'
+			description: 'varchar(200)'
+		category:
+			name: 'varchar(255)'
+			slug: 'varchar(255)'
+			title: 'varchar(200)'
+			keywords: 'varchar(200)'
+			description: 'varchar(200)'

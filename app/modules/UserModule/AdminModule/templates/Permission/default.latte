@@ -1,0 +1,64 @@
+{block title}Oprávnění - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-key"></i> Oprávnění</h1>
+<ol class="breadcrumb">
+    <li class="active"><i class="fa fa-key"></i> Oprávnění</li>
+</ol>
+{/block}
+
+{block styles}
+	<style>
+		input[type="checkbox"] {
+			display: inline-block;
+			margin-right: 10px;
+			vertical-align: top;
+		}
+	</style>
+{/block}
+
+{block scripts}
+	<script>
+		$(document).ready(function(){
+
+		    $(document).on('change', '.role-checkbox', function(e){
+
+		        var checked = $(this).prop('checked');
+                var col = $(this).parent().index() + 1;
+
+                $('table tr td:nth-child(' + col + ') input:checkbox').each(function() {
+                    this.checked = checked;
+                });
+
+			});
+
+		});
+	</script>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	{form aclForm}
+	<div class="panel panel-primary table-responsive">
+		<div class="panel-heading">
+			<h2 class="panel-title">Změna oprávnění</h2>
+		</div>
+		<table n:if="$columns" class="table table-hover table-condensed table-striped table-bordered">
+			<tr>
+				<th>Sekce</th>
+				<th>Akce</th>
+				<th n:foreach="$columns as $column"><input type="checkbox" class="role-checkbox">{$column}</th>
+			</tr>
+			<tr n:foreach="$rows as $rowID => $row">
+				<td>{$row['Presenter']}</td>
+				<td>{$row['Action']}</td>
+				<td n:foreach="$row['roles'] as $roleID => $value">
+					{input $rowID."_".$roleID}
+				</td>
+			</tr>
+		</table>
+	</div>
+	{input send}
+	{/form}
+</div>
+{/block}

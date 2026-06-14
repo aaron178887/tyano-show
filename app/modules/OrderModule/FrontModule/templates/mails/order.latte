@@ -1,0 +1,83 @@
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Potvrzení objednávky z webu TyANO.cz</title>
+</head>
+<body>
+<p>Děkujeme za vytvoření objednávky, kterou evidujeme pod číslem <strong>{$order->id}</strong>.</p>
+<p>Tímto e-mailem potvrzujeme, že jsme v pořádku obdrželi Vaši objednávku a začneme se věnovat jejímu vyřízení.</p>
+<p>Pro potvrzení objednávky (její akceptaci) Vás budeme kontaktovat za účelem potvrzení skladové dostupnosti, sdělení platebních podmínek objednaného zboží, termínu odeslání zásilky, případně možnosti vyzvednout si objednávku v salónu.</p>
+<p>Vyčkejte prosím na náš kontakt. V případě potřeby nás neváhejte kontaktovat, v komunikaci prosím uvádějte číslo Vaší objednávky.</p>
+<br>
+<br>
+<p><strong>Přehled objednávky:</strong></p>
+
+{foreach $products AS $product}
+	<p><strong>Produkt</strong>: {$product->name}</p>
+	<p><strong>Cena za kus s DPH</strong>: {$product->price|number:0,'.',' '} Kč</p>
+	<p><strong>Cena za kus bez DPH</strong>: {$product->price_no_vat|number:2,'.',' '} Kč</p>
+	<p><strong>Počet</strong>: {$product->amount}</p>
+	
+	{var $customProducts = json_decode($product->custom_products, true)}
+
+	{if sizeof($customProducts)}
+		<strong>Obsah kalendáře</strong>:
+		<ol>
+			<li n:foreach="$customProducts As $customProduct">{$customProduct['name']}</li>
+		</ol>
+	{/if}
+    <p>============================================================</p>
+{/foreach}
+
+{if $order->discount > 0}
+<br>
+<p><strong>Sleva s DPH</strong>: {$order->discount|number:0,'.',' '} Kč</p>
+<p><strong>Sleva bez DPH</strong>: {$order->discount_no_vat|number:2,'.',' '} Kč</p>
+<br>
+{/if}
+
+{if $shipping}
+<br>
+<p><strong>Doprava</strong>: {$shipping}{if $order->shipping == 2} - {$order->zasilkovna_name}{/if}</p>
+<p><strong>Cena dopravy s DPH</strong>: {$shippingPrice|number:0,'.',' '} Kč</p>
+<p><strong>Cena dopravy bez DPH</strong>: {$shippingPriceNoVat|number:2,'.',' '} Kč</p>
+<br>
+{/if}
+
+{if $payment}
+<br>
+<p><strong>Platba</strong>: {$payment}</p>
+<p><strong>Cena platby s DPH</strong>: {$paymentPrice|number:0,'.',' '} Kč</p>
+<p><strong>Cena platby bez DPH</strong>: {$paymentPriceNoVat|number:2,'.',' '} Kč</p>
+<br>
+{/if}
+
+{var $totalPrice = $order->price + $shippingPrice + $paymentPrice - $order->discount}
+{var $totalPriceNoVat = $order->price_no_vat + $shippingPriceNoVat + $paymentPriceNoVat - $order->discount_no_vat}
+<p n:if="$order->price"><strong>Celková cena s DPH</strong>: {$totalPrice|number:0,'.',' '} Kč</p>
+<p n:if="$order->price_no_vat"><strong>Celková cena bez DPH</strong>: {$totalPriceNoVat|number:2,'.',' '} Kč</p>
+
+<br>
+<p><strong>Dodací údaje</strong>:</p>
+<p><strong>Jméno</strong>: {$order->name}</p>
+<p><strong>Telefon</strong>: {$order->phone}</p>
+<p><strong>E-mail</strong>: {$order->email}</p>
+<p><strong>Ulice</strong>: {$order->street}</p>
+<p><strong>Město</strong>: {$order->city}</p>
+<p><strong>PSČ</strong>: {$order->zipcode}</p>
+<p><strong>Poznámka</strong>: {$order->note}</p>
+
+<br>
+<p><strong>Fakturační údaje</strong>:</p>
+<p><strong>Název firmy</strong>: {$order->invoice_company}</p>
+<p><strong>Ulice</strong>: {$order->invoice_street}</p>
+<p><strong>Město</strong>: {$order->invoice_city}</p>
+<p><strong>PSČ</strong>: {$order->invoice_zipcode}</p>
+<p><strong>IČ</strong>: {$order->invoice_ic}</p>
+<p><strong>DIČ</strong>: {$order->invoice_dic}</p>
+
+<br>
+<p><strong>Poznámka</strong>:</p>
+<p>{$order->note}</p>
+</body>
+</html>

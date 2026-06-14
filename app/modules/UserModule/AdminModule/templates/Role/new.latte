@@ -1,0 +1,15 @@
+{block title}Nová role - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-sitemap"></i> Nová role</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-sitemap"></i> <a n:href="Role:default">Role</a></li>
+    <li class="active"><i class="fa fa-sitemap"></i> Nová role</li>
+</ol>
+{/block}
+
+{block content}
+        <div class="col-lg-12">
+            {include '../../forms/roleForm.latte'}
+        </div>
+{/block}

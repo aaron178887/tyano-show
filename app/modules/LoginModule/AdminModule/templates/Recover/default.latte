@@ -1,0 +1,32 @@
+<html>
+<head>
+	<link rel="stylesheet" type="text/css" href="{$baseUrl}/{$adminAssetsFolder}/css/bootstrap/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="{$baseUrl}/{$adminAssetsFolder}/css/login.css">
+	<title>Obnovení hesla</title>
+</head>
+<body>
+<div id="form">
+	<div class="logo-container">
+		<img src="{$baseUrl}/{$adminAssetsFolder}/images/logo.png" alt="Webovky123">
+	</div>
+	<h1>Obnovení hesla</h1>
+	<div n:foreach="$flashes as $flash" class="alert alert-{$flash->type}">{$flash->message}</div>
+	<hr>
+	<form role="form" n:name="passwordForm">
+		<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+		<div class="form-group">
+			{$form['password']->getLabel()}
+			<input n:name="password" class="form-control" placeholder="Zadejte Vaše nové heslo">
+		</div>
+		<div class="form-group">
+			{$form['password2']->getLabel()}
+			<input n:name="password2" class="form-control" placeholder="Zadejte znovu Vaše nové heslo">
+		</div>
+		<input n:name="send" class="btn btn-primary btn-block btn-lg">
+	</form>
+</div>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/login.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/netteForms.js"></script>
+</body>
+</html>

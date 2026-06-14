@@ -1,0 +1,21 @@
+services:
+	- CMS\Model\OrderManager
+	- CMS\Model\OrderProductManager
+	-
+		class: CMS\AdminModule\Forms\OrderForm
+		implement: CMS\AdminModule\Forms\IOrderFormFactory
+
+parameters:
+	frontFilterTable:
+		cs:
+			nakupni-kosik: Order
+
+	menu:
+		order:
+			name: Objednávky
+			link: Order:default
+			icon: fa-fax
+			active: Order:*
+			order: 3
+			permission: [Order, default]
+			submenu: []

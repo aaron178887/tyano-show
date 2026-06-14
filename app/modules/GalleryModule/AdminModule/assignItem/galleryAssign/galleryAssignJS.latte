@@ -1,0 +1,29 @@
+<script>
+
+	if (typeof galleryLoaded == 'undefined') {
+
+		$(document).ready(function () {
+
+			$(document).on('click', '.gallerySelect tbody tr', function () {
+				$('.gallerySelect tbody tr').removeClass('success');
+				$(this).addClass('success');
+			});
+
+			$(document).on('click', '#modalSelect', function () {
+				if (typeof galleryLoaded == 'undefined')
+					return;
+				row = $('.gallerySelect tbody tr.success');
+				if (row.length != 1){
+					if($('.gallerySelect').length)
+						alert('Vyberte galerii.');
+					return;
+				}
+				assignItemCallbackText('[[[[[gallery:' + row.data('id') + ']]]]]');
+			})
+
+		});
+
+		var galleryLoaded = true;
+	}
+
+</script>

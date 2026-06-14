@@ -1,0 +1,20 @@
+{contentType application/xml}
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	{foreach $locales as $locale}
+	<url n:if="$locale != $defaultLocale">
+		<loc>{$baseUrl}/{$locale}</loc>
+	</url>
+	{/foreach}
+	{foreach $modules as $key => $module}
+		{foreach $locales as $locale}
+	<url n:if="isset($module['nullLink']) && $module['nullLink']">
+		<loc>{$presenter->link('//' . $module['link'], array('locale' => $locale))}</loc>
+	</url>
+	<url n:foreach="$module['service']->getAll($locale) as $item">
+		<loc>{$presenter->link('//' . $module['link'], array('locale' => $locale, 'id' => $item->slug))}</loc>
+	</url>
+		{/foreach}
+	{/foreach}
+</urlset>

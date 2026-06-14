@@ -1,0 +1,27 @@
+{layout '../../../../BaseModule/AdminModule/templates/@layout.latte'}
+
+{block title}Produkty{/block}
+
+{block datepickerCSS}
+<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/datetimepicker/bootstrap-datetimepicker.min.css"/>
+{/block}
+
+{block datepickerJS}
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/datetimepicker/bootstrap-datetimepicker.min.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/datetimepicker/locales/bootstrap-datetimepicker.cs.js" charset="UTF-8"></script>
+<script type="text/javascript">
+	$(document).ready(function(){
+		$('.dtpicker').datetimepicker({
+			format: 'd.m.yyyy h:ii',
+			format: 'd.m.yyyy h:ii',
+			language:  'cs',
+			weekStart: 1,
+			todayBtn:  1,
+			autoclose: 1,
+			todayHighlight: 1,
+			startView: 2,
+			showMeridian: 1
+		});
+	});
+</script>
+{/block}

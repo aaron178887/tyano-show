@@ -1,0 +1,25 @@
+{snippet}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw {$panelIcon}"></i> {$panelName}</h4>
+		</div>
+		<table class="table table-striped">
+			{if count($rows)}
+			<tr>
+				<th n:foreach="$columns as $column">{$column['label']}</th>
+				<th n:if="count($actions)">&nbsp;</th>
+			</tr>
+			<tr n:foreach="$rows as $id => $row">
+				<td n:foreach="$columns as $name => $values">{$row[$name]}</td>
+				<td n:if="count($actions)" style="text-align: right;">
+					<a n:foreach="$actions as $action" n:if="empty($action['render']) || call_user_func($action['render'], $id)" href="{call_user_func($action['link'], $id)}" class="btn {$action['color']} btn-xs"><i class="fa fa-fw {$action['icon']}"></i> {$action['label']}</a>
+				</td>
+			</tr>
+			{else}
+			<tr>
+				<td>{$noResultsMessage}</td>
+			</tr>
+			{/if}
+		</table>
+	</div>
+{/snippet}

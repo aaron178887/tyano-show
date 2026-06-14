@@ -1,0 +1,25 @@
+<div class="panel {$widgetParams['panel']}">
+    <div class="panel-heading">
+        <div class="row">
+            <div class="col-xs-6">
+                <i class="fa {$widgetParams['icon']} fa-5x"></i>
+            </div>
+            <div class="col-xs-6 text-right">
+                <p class="announcement-heading">{$count}</p>
+                <p class="announcement-text">{$widgetParams['text']}</p>
+            </div>
+        </div>
+    </div>
+    <a href="{plink $widgetParams['link']}">
+        <div class="panel-footer announcement-bottom">
+            <div class="row">
+                <div class="col-xs-6">
+                    {$widgetParams['linkText']}
+                </div>
+                <div class="col-xs-6 text-right">
+                    <i class="fa fa-arrow-circle-right"></i>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>

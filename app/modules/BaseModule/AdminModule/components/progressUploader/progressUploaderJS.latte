@@ -1,0 +1,66 @@
+<script>
+	$(document).ready(function(){
+
+		$(document).on('change', '#{$inputID|noescape}', function() {
+			var input = $(this),
+					numFiles = input.get(0).files ? input.get(0).files.length : 1,
+					label = input.val().replace(/\\/g, '/').replace(/.*\//, '');
+			input.trigger('fileselect', [numFiles, label]);
+		});
+
+		$(document).on('fileselect', '#{$inputID|noescape}', function(event, numFiles, label) {
+
+			var input = $(this).parents('.input-group').find(':text');
+			var log = (numFiles > 1) ? ((numFiles > 4) ? (numFiles + ' souborů vybráno') : (numFiles + ' soubory vybrány')) : label;
+
+			if( input.length ) {
+				input.val(log);
+			} else {
+				if( log ) alert(log);
+			}
+
+		});
+
+
+		var percent = null;
+
+		$('#{$formID|noescape}').ajaxForm({
+			dataType:'json',
+			delegation: true,
+
+			beforeSubmit: function() {
+				percent = $('.progress-bar');
+				percent.addClass('progress-bar-striped').addClass('active');
+				percent.attr('aria-valuenow', 0);
+				percent.css('width', '0%');
+				percent.html('0%');
+			},
+
+			uploadProgress: function(event, position, total, percentComplete) {
+				if($('#{$inputID|noescape}').val() == '')
+					return false;
+
+				if(percentComplete == 100)
+					percentComplete = 99;
+
+				var pVel = percentComplete + '%';
+				percent.attr('aria-valuenow', percentComplete);
+				percent.css('width', pVel);
+				percent.html(pVel);
+			},
+
+			complete: function(data) {
+				if($('#{$inputID|noescape}').val() != '') {
+					percent.attr('aria-valuenow', '100');
+					percent.css('width', '100%');
+					percent.html('100%');
+					percent.removeClass('progress-bar-striped').removeClass('active');
+				}
+
+				window.location.replace(data.responseJSON.redirect);
+			}
+
+		});
+
+	});
+</script>

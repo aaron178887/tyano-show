@@ -1,0 +1,38 @@
+<label for="">Vyberte typ odkazu:</label>
+{snippet link}
+<div class="row menu-assignable">
+	<div class="col-xs-4 menu-module-selector">
+		<div class="list-group">
+			{foreach $items as $key => $item}
+			{continueIf !$control->renderLinks && ($key == 'link' || $key == 'emptyLink')}
+			<a n:href="change!, $key" n:class="ajax, list-group-item, $key == $selected ? active">
+				<div class="row">
+					<div class="col-lg-2">
+						<i class="fa fa-fw fa-3x {$item['icon']}"></i>
+					</div>
+					<div class="col-lg-10">
+						<h4 class="list-group-item-heading">{$item['name']}</h4>
+
+						<p class="list-group-item-text">{$item['description']}</p>
+					</div>
+				</div>
+			</a>
+			{/foreach}
+		</div>
+	</div>
+	<div class="col-xs-8">
+		<div class="menu-item-selector">
+			{if $selected != 'emptyLink'}
+				{if $items[$selected]['isSelect']}
+					<label for="item_id"><h4>{$items[$selected]['label']}</h4></label>
+					{input $_control->presenter['menuForm']['item_id']}
+				{else}
+					<label for="url"><h4>{$items[$selected]['label']}</h4></label>
+					{input $_control->presenter['menuForm']['url']}
+				{/if}
+			{/if}
+			{input $_control->presenter['menuForm']['module']}
+		</div>
+	</div>
+</div>
+{/snippet}

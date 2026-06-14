@@ -1,0 +1,59 @@
+<form role="form" n:name="userForm">
+
+    <div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+	<div class="panel panel-primary" n:ifset="$form['username']">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-flag"></i> Základní údaje</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{$form['email']->getLabel()}
+				<input n:name="email" class="form-control">
+			</div>
+			<div class="form-group">
+				{$form['username']->getLabel()}
+				<input n:name="username" class="form-control">
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="active">
+					{$form['active']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="form-group">
+				{$form['role_id']->getLabel()}
+				<div n:inner-snippet="roles">
+					<div class="input-group">
+						{var $_form = $control['userForm']}
+						{input role_id, class => form-control}
+						<span class="input-group-btn">
+							<a n:href="refreshRoles!" class="btn btn-warning ajax"><i class="fa fa-fw fa-refresh"></i> Obnovit</a>
+							<a n:href="Role:new" class="btn btn-primary" target="_blank"><i class="fa fa-fw fa-plus"></i> Přidat roli</a>
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="panel panel-danger" n:ifset="$form['password']">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-lock"></i> Heslo</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{$form['password']->getLabel()}
+				<input n:name="password" class="form-control">
+			</div>
+			<div class="form-group"">
+				{$form['password2']->getLabel()}
+				<input n:name="password2" class="form-control">
+			</div>
+		</div>
+	</div>
+    <div class="form-group">
+        <input n:name="send" class="btn btn-primary btn-lg pull-right">
+        <input n:if="$presenter->action == 'new'" n:name="send_email" style="margin-right: 20px;" class="btn btn-primary btn-lg pull-right">
+    </div>
+</form>

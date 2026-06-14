@@ -1,0 +1,24 @@
+{block title}{$menuItem->name} - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-navicon"></i> {$menuItem->name}</h1>
+<ol class="breadcrumb">
+	<li><i class="fa fa-navicon"></i> <a n:href="Menu:default">Menu</a></li>
+	<li class="active"><i class="fa fa-navicon"></i> Úprava položky v menu</li>
+</ol>
+{/block}
+
+{block styles}
+<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/menu-assignable.css"/>
+{/block}
+
+{block scripts}
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/menu-assignable.js"></script>
+{include #nameAutofill}
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	{include '../../forms/menuForm.latte'}
+</div>
+{/block}

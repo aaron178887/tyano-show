@@ -1,0 +1,30 @@
+services:
+	- CMS\Model\ReservationManager
+	-
+		class: CMS\AdminModule\Forms\ReservationForm
+		implement: CMS\AdminModule\Forms\IReservationFormFactory
+
+parameters:
+	frontFilterTable:
+		cs:
+			rezervace: Reservation
+
+	menu:
+		reservation:
+			name: Rezervace
+			link: Reservation:default
+			icon: fa-calendar
+			active: Reservation:*
+			order: 3
+			permission: [Reservation, default]
+			submenu:
+				default:
+					name: Rezervace
+					link: Reservation:default
+					icon: fa-calendar
+					active: Reservation:default
+				new:
+					name: Nová rezervace
+					link: Reservation:new
+					icon: fa-plus
+					active: Reservation:new

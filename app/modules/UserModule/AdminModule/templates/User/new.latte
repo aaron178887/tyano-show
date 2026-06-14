@@ -1,0 +1,17 @@
+{block title}Nový uživatel - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-user"></i> Nový uživatel</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-users"></i> <a n:href="User:default">Uživatelé</a></li>
+    <li class="active"><i class="fa fa-user"></i> Nový uživatel</li>
+</ol>
+{/block}
+
+{block content}
+        <div class="col-lg-12">
+			{snippetArea userForm}
+            {include '../../forms/userForm.latte'}
+			{/snippetArea}
+        </div>
+{/block}

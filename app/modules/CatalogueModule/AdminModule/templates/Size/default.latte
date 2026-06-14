@@ -1,0 +1,100 @@
+{block title}Velikosti - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-star"></i> Velikosti</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-female"></i> <a n:href="Catalogue:default">Katalog</a></li>
+	<li class="active"><i class="fa fa-star"></i> Velikosti</li>
+</ol>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+
+	{form sizeForm}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-plus"></i> Přidat velikost</h3>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{input name, class => form-control}
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="weddingDress">
+					{$form['weddingDress']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="bridesmaidDress">
+					{$form['bridesmaidDress']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="weddingOvercoat">
+					{$form['weddingOvercoat']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="bridesmaidOvercoat">
+					{$form['bridesmaidOvercoat']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="eveningDress">
+					{$form['eveningDress']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="weddingDressTailored">
+					{$form['weddingDressTailored']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<input n:name="send" class="btn btn-primary pull-right btn-lg">
+		</div>
+	</div>
+	{/form}
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-star"></i> Velikosti</h3>
+		</div>
+		<table class="table table-bordered table-striped">
+			<tr>
+				<th>Název</th>
+				<th>Svatební šaty</th>
+				<th>Šaty pro družičky</th>
+				<th>Svrchníky nevěsty</th>
+				<th>Svrchníky družičky</th>
+				<th>Společenské šaty</th>
+				<th>Svatební šaty na míru</th>
+				<th width="180px">Akce</th>
+			</tr>
+			<tr n:foreach="$sizes as $size">
+				<td>{$size->name}</td>
+				<td>{($size->weddingDress == 1 ? 'ano' : 'ne')}</td>
+				<td>{($size->bridesmaidDress == 1 ? 'ano' : 'ne')}</td>
+				<td>{($size->weddingOvercoat == 1 ? 'ano' : 'ne')}</td>
+				<td>{($size->bridesmaidOvercoat == 1 ? 'ano' : 'ne')}</td>
+				<td>{($size->eveningDress == 1 ? 'ano' : 'ne')}</td>
+				<td>{($size->weddingDressTailored == 1 ? 'ano' : 'ne')}</td>
+				<td>
+					<a n:href="Size:edit, $size->id" class="btn btn-primary btn-xs"><i class="fa fa-fw fa-pencil"></i> Upravit</a>
+					<a n:href="delete!, $size->id" class="btn btn-danger btn-xs"><i class="fa fa-fw fa-trash"></i> Odstranit</a>
+				</td>
+			</tr>
+			<tr n:if="!count($sizes)">
+				<td colspan="2">Nenalezen žádný záznam.</td>
+			</tr>
+		</table>
+	</div>
+
+</div>
+{/block}

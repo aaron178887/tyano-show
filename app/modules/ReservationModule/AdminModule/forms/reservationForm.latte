@@ -1,0 +1,68 @@
+<form role="form" n:name="reservationForm">
+
+	<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-flag"></i> Základní údaje</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName('name', $locale)}
+					<input n:name="$name" class="form-control">
+				{/foreach}
+			</div>
+			<div class="form-group">
+				{label phone/}
+				{input phone, class => form-control}
+			</div>
+			<div class="form-group">
+				{label email/}
+				{input email, class => form-control}
+			</div>
+			<div class="form-group">
+				{$form['date']->getLabel()}
+				<div class="input-group">
+					<input n:name="date" class="form-control dtpicker">
+					<span class="input-group-addon"><i class="fa fa-fw fa-calendar"></i></span>
+				</div>
+			</div>
+			<div class="form-group">
+				{label time/}
+				{input time, class => form-control}
+			</div>
+			<div class="form-group">
+				{label state/}
+				{input state, class => form-control}
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-female"></i> Oblíbené šaty</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				<strong>Připravit oblíbené šaty</strong>: {if $reservation->favorites}Ano{else}Ne{/if}<br>
+				<ul n:ifset="$favorites">
+					<li n:foreach="$favorites as $favorite"><a n:href="//:Front:Catalogue:default, $favorite->slug" target="_blank">{$favorite->name}</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title">Zpráva</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				<textarea n:name="message" class="form-control" rows="5"></textarea>
+			</div>
+		</div>
+	</div>
+	<div class="form-group">
+		<input n:name="send" class="btn btn-primary btn-lg pull-right">
+	</div>
+</form>

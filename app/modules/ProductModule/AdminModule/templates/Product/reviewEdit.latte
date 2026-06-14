@@ -1,0 +1,48 @@
+{block title}Výpis recenzí - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-female"></i> Recenze</h1>
+<ol class="breadcrumb">
+	<li class="active"><a n:href="Product:"><i class="fa fa-female"></i> Produkty</a></li>
+	<li class="active"><a n:href="Product:review $presenter->getParameter('id')"><i class="fa fa-star"></i> Recenze</a></li>
+	<li class="active"><i class="fa fa-pencil"></i> Úprava recenze</li>
+</ol>
+{/block}
+
+{block styles}
+<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/grid/grid-bootstrap.css"/>
+{/block}
+
+{block scripts}
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/grid/jquery-ui.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/grid/grid.js"></script>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+
+	{form reviewForm}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-plus"></i> Úprava recenze</h3>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{input name, class => form-control}
+			</div>
+			<div class="form-group">
+				{label review/}
+				{input review, class => form-control, rows => 10}
+			</div>
+			<div class="checkbox">
+				{label active/}
+				{input active, class => form-control}
+			</div>
+			<input n:name="send" class="btn btn-primary pull-right btn-lg">
+		</div>
+	</div>
+	{/form}
+
+</div>
+{/block}

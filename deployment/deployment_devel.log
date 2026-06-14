@@ -1,0 +1,59 @@
+Started at [2024/02/28 15:12]
+Config file is /var/www/public/webovky123/tyano-web/deployment/deployment_devel.ini
+
+Deploying production
+Connecting to server
+Loaded remote .deployment file
+Scanning files in /var/www/public/webovky123/tyano-web
+Ignoring ./.DS_Store                    
+Ignoring ./.git                         
+Ignoring ./.gitignore                   
+Ignoring ./.htaccess                    
+Ignoring ./.htaccess_template           
+Ignoring ./.htpasswd                    
+Ignoring ./app/config/database_develop.neon
+Ignoring ./clients/1/.DS_Store          
+Ignoring ./clients/1/private/.DS_Store  
+Ignoring ./clients/1/private/log/access.log
+Ignoring ./clients/1/private/log/email-sent
+Ignoring ./clients/1/private/log/error.log
+Ignoring ./clients/1/private/log/exception--2024-01-23--16-17--27987943d3.html
+Ignoring ./clients/1/private/log/exception--2024-01-23--16-17--f82a7976a2.html
+Ignoring ./clients/1/private/log/exception--2024-01-24--10-50--233a6fc779.html
+Ignoring ./clients/1/private/log/exception--2024-01-25--10-56--f823644e59.html
+Ignoring ./clients/1/private/log/exception--2024-01-25--14-31--8b3c91bb32.html
+Ignoring ./clients/1/private/log/exception--2024-01-25--15-38--4b3b8eb4de.html
+Ignoring ./clients/1/private/log/exception--2024-01-25--15-38--6475ad52d4.html
+Ignoring ./clients/1/private/log/exception--2024-01-25--18-31--16935b787c.html
+Ignoring ./clients/1/private/log/exception--2024-01-26--09-53--e0495cc7fa.html
+Ignoring ./clients/1/private/log/exception--2024-01-26--11-04--d0d072814b.html
+Ignoring ./clients/1/private/log/exception--2024-01-31--20-25--b428b387da.html
+Ignoring ./clients/1/private/log/exception--2024-02-23--14-42--c2fa0a517f.html
+Ignoring ./clients/1/private/log/exception--2024-02-28--13-03--b3184f2705.html
+Ignoring ./clients/1/private/log/exception.log
+Ignoring ./clients/1/private/temp/cache/Nette.Configurator
+Ignoring ./clients/1/private/temp/cache/Nette.RobotLoader
+Ignoring ./clients/1/private/temp/cache/_Nette.Database.25bb083be0a46bfd8d22f5a8177eb7ff
+Ignoring ./clients/1/private/temp/cache/_Nette.Database.Structure.25bb083be0a46bfd8d22f5a8177eb7ff
+Ignoring ./clients/1/private/temp/cache/_authorizator
+Ignoring ./clients/1/private/temp/cache/_menu
+Ignoring ./clients/1/private/temp/cache/journal.s3db
+Ignoring ./clients/1/private/temp/cache/latte
+Ignoring ./clients/1/public/.htaccess   
+Ignoring ./clients/1/public/.htaccess_template
+Ignoring ./deployment                   
+Creating remote file .deployment.running
+
+Uploading:
+(1 of 2) /app/modules/BaseModule/model/SmartEmailingSubscriber.php
+(2 of 2) /.deployment
+
+Renaming:
+(1 of 2) Renaming /tyano.projekt-webovky123.cz/app/modules/BaseModule/model/SmartEmailingSubscriber.php
+(2 of 2) Renaming /tyano.projekt-webovky123.cz/.deployment
+
+Cleaning /clients/1/private/temp/cache
+
+Deleting remote file .deployment.running
+
+Finished at [2024/02/28 15:12] (in 31 seconds)

@@ -1,0 +1,63 @@
+{block title}Kategorie - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-star"></i> Kategorie</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-female"></i> <a n:href="Product:default">Produkty</a></li>
+	<li class="active"><i class="fa fa-star"></i> Kategorie</li>
+</ol>
+{/block}
+
+{block scripts}
+	{control ajaxSlugGenerator}
+{/block}
+
+{block content}
+<div class="col-lg-12">
+
+	{form categoryForm}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-plus"></i> Přidat kategorii</h3>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{input name, class => form-control}
+			</div>
+			<div class="form-group">
+				{$form['slug']->getLabel()}
+				<div class="input-group">
+					<span class="input-group-addon">{link //:Front:Product:list, 'tmp'|replace:'tmp', ''}</span>
+					<input n:name="slug" class="form-control">
+				</div>
+			</div>
+			<input n:name="send" class="btn btn-primary pull-right btn-lg">
+		</div>
+	</div>
+	{/form}
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-star"></i> Kategorie</h3>
+		</div>
+		<table class="table table-bordered table-striped">
+			<tr>
+				<th>Název</th>
+				<th width="180px">Akce</th>
+			</tr>
+			<tr n:foreach="$categories as $category">
+				<td>{$category->name}</td>
+				<td>
+					<a n:href="ProductCategory:edit, $category->id" class="btn btn-primary btn-xs"><i class="fa fa-fw fa-pencil"></i> Upravit</a>
+					<a n:href="delete!, $category->id" class="btn btn-danger btn-xs"><i class="fa fa-fw fa-trash"></i> Odstranit</a>
+				</td>
+			</tr>
+			<tr n:if="!count($categories)">
+				<td colspan="2">Nenalezen žádný záznam.</td>
+			</tr>
+		</table>
+	</div>
+
+</div>
+{/block}

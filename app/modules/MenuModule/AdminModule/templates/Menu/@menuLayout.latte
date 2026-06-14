@@ -1,0 +1,19 @@
+{layout '../../../../BaseModule/AdminModule/templates/@layout.latte'}
+
+{block title}Menu{/block}
+
+{block #nameAutofill}
+<script>
+    $(document).ready(function(){
+
+        $(document).on('change', '#{$presenter['menuForm']['item_id']->HtmlId|noescape}', function(){
+            var nameInput = $('#{$presenter['menuForm']['name']->HtmlId|noescape}');
+
+            if ( !nameInput.val() ) {
+                nameInput.val($(this).find('option:selected').text());
+            }
+        });
+
+    });
+</script>
+{/block}

@@ -1,0 +1,10 @@
+parameters:
+	menu:
+		default:
+			name: Hlavní stránka
+			link: Default:default
+			icon: fa-dashboard
+			active: Default:*
+			order: 0
+			submenu:
+			permission: [Default, default]

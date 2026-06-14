@@ -1,0 +1,105 @@
+services:
+	-
+		class: CMS\Model\NewsManager
+		setup:
+			- setImagesPath(%moduleParams.news.imagesPath%)
+	-
+		class: CMS\AdminModule\DashboardWidgets\BaseCreateItem(%miniWidgets.newsCreate%)
+		implement: CMS\AdminModule\DashboardWidgets\INewsCreateFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\NewsList(%mediumWidgets.newsList%)
+		implement: CMS\AdminModule\DashboardWidgets\INewsListFactory
+	-
+		class: CMS\AdminModule\DashboardWidgets\NewsCount(%smallWidgets.newsCount%)
+		implement: CMS\AdminModule\DashboardWidgets\INewsCountFactory
+	- CMS\AdminModule\MenuAssignable\NewsAssignable
+	- CMS\FrontModule\Components\NewsSitemapItemProvider
+	-
+		class: CMS\AdminModule\Forms\NewsForm
+		implement: CMS\AdminModule\Forms\INewsFormFactory
+
+parameters:
+	moduleParams:
+		news:
+			imagesPath: %UPLOADS_DIR%/news
+
+	frontFilterTable:
+		cs:
+			blog: News
+
+	menu:
+		news:
+			name: Blog
+			link: News:default
+			icon: fa-newspaper-o
+			active: News:*
+			order: 3
+			permission: [News, default]
+			submenu:
+				default:
+					name: Blog
+					link: News:default
+					icon: fa-newspaper-o
+					active: News:default
+				new:
+					name: Nový článek
+					link: News:new
+					icon: fa-plus
+					active: News:new
+
+	miniWidgets:
+		newsCreate:
+			class: \CMS\AdminModule\DashboardWidgets\INewsCreateFactory
+			order: 2
+			link: News:new
+			icon: fa-newspaper-o
+			panel: panel-success
+			text: Vytvořit článek
+
+	smallWidgets:
+		newsCount:
+			class: \CMS\AdminModule\DashboardWidgets\INewsCountFactory
+			order: 2
+			link: News:default
+			linkParam:
+			panel: panel-success
+			icon: fa-newspaper-o
+			text: Blog
+			linkText: Zobrazit články
+
+	mediumWidgets:
+		newsList:
+			class: \CMS\AdminModule\DashboardWidgets\INewsListFactory
+			order: 2
+			icon: fa-newspaper-o
+			text: Nejnovější články
+			panel: panel-primary
+
+	menuAssignable:
+		news:
+			class: \CMS\AdminModule\MenuAssignable\NewsAssignable
+			name: Novinka
+			description: Odkaz na článek v systému.
+			icon: fa-newspaper-o
+			order: 3
+			isSelect: 1
+			link: News:default
+			label: 'Vyberte článek:'
+			editLink: News:edit
+			editLabel: Upravit článek
+
+	sitemap:
+		news:
+			class: CMS\FrontModule\Components\NewsSitemapItemProvider
+			link: News:default
+			nullLink: false
+
+	translate:
+		news:
+			name: 'varchar(255)'
+			slug: 'varchar(255)'
+			perex: 'text'
+			content: 'longtext'
+			title: 'varchar(200)'
+			keywords: 'varchar(200)'
+			description: 'varchar(200)'

@@ -1,0 +1,28 @@
+<html>
+<head>
+	<link rel="stylesheet" type="text/css" href="{$baseUrl}/{$adminAssetsFolder}/css/bootstrap/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="{$baseUrl}/{$adminAssetsFolder}/css/login.css">
+	<title>Zapomenuté heslo</title>
+</head>
+<body>
+<div id="form">
+	<div class="logo-container">
+		<img src="{$baseUrl}/{$adminAssetsFolder}/images/logo.png" alt="Webovky123">
+	</div>
+	<h1>Zapomenuté heslo</h1>
+	<div n:foreach="$flashes as $flash" class="alert alert-{$flash->type}">{$flash->message}</div>
+	<hr>
+	<form role="form" n:name="emailForm">
+		<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+		<div class="form-group">
+			{$form['email']->getLabel()}
+			<input n:name="email" class="form-control" placeholder="Zadejte Váš přihlašovací email">
+		</div>
+		<input n:name="send" class="btn btn-primary btn-block btn-lg">
+	</form>
+</div>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/login.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/netteForms.js"></script>
+</body>
+</html>

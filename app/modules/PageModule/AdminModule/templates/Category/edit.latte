@@ -1,0 +1,15 @@
+{block title}{$category->name} - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-cube"></i> {$category->name}</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-cubes"></i> <a n:href="Category:default">Kategorie</a></li>
+    <li class="active"><i class="fa fa-cube"></i> Úprava kategorie</li>
+</ol>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+    {include '../../forms/categoryForm.latte'}
+</div>
+{/block}

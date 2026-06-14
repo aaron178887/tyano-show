@@ -1,0 +1,52 @@
+{block title}Značky - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-star"></i> Značky</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-female"></i> <a n:href="Catalogue:default">Katalog</a></li>
+	<li class="active"><i class="fa fa-star"></i> Značky</li>
+</ol>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+
+	{form brandForm}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-plus"></i> Přidat značku</h3>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{input name, class => form-control}
+			</div>
+			<input n:name="send" class="btn btn-primary pull-right btn-lg">
+		</div>
+	</div>
+	{/form}
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-star"></i> Značky</h3>
+		</div>
+		<table class="table table-bordered table-striped">
+			<tr>
+				<th>Název</th>
+				<th width="180px">Akce</th>
+			</tr>
+			<tr n:foreach="$brands as $brand">
+				<td>{$brand->name}</td>
+				<td>
+					<a n:href="Brand:edit, $brand->id" class="btn btn-primary btn-xs"><i class="fa fa-fw fa-pencil"></i> Upravit</a>
+					<a n:href="delete!, $brand->id" class="btn btn-danger btn-xs"><i class="fa fa-fw fa-trash"></i> Odstranit</a>
+				</td>
+			</tr>
+			<tr n:if="!count($brands)">
+				<td colspan="2">Nenalezen žádný záznam.</td>
+			</tr>
+		</table>
+	</div>
+
+</div>
+{/block}

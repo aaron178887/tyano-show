@@ -1,0 +1,207 @@
+<form role="form" n:name="settingsForm">
+    <div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+    <div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-gear"></i> Nastavení systému</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{input name, 'class' => 'form-control'}
+			</div>
+
+			<div class="form-group">
+				{label keywords/}
+				{input keywords, 'class' => 'form-control'}
+                <span class="help-block">Jednotlivá klíčová slova oddělujte čárkou. Max. 200 znaků.</span>
+			</div>
+
+            <div class="form-group">
+				{label description/}
+				{input description, 'class' => 'form-control'}
+                <span class="help-block">Max. 200 znaků.</span>
+			</div>
+
+            <div class="form-group">
+				{label email/}
+				{input email, 'class' => 'form-control'}
+                <span class="help-block">Jednotlivé emaily oddělujte středníkem.</span>
+			</div>
+
+            <div class="form-group">
+				{label analytics/}
+				{input analytics, 'class' => 'form-control'}
+			</div>
+		</div>
+	</div>
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-truck"></i> Nastavení dopravy</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">PPL</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label ppl_price/}
+								{input ppl_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label ppl_price_novat/}
+								{input ppl_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">Osobní převzetí</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label osobni_prevzeti_price/}
+								{input osobni_prevzeti_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label osobni_prevzeti_price_novat/}
+								{input osobni_prevzeti_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">Zásilkovna na výdejní místo</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label zasilkovna_price/}
+								{input zasilkovna_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label zasilkovna_price_novat/}
+								{input zasilkovna_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">Zásilkovna na adresu</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label zasilkovna_address_price/}
+								{input zasilkovna_address_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label zasilkovna_address_price_novat/}
+								{input zasilkovna_address_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-money"></i> Nastavení plateb</h4>
+		</div>
+
+		<div class="panel-body">
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">Převod na účet</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label prevod_price/}
+								{input prevod_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label prevod_price_novat/}
+								{input prevod_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">Dobírka</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label dobirka_price/}
+								{input dobirka_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label dobirka_price_novat/}
+								{input dobirka_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">Platba na prodejně</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label na_prodejne_price/}
+								{input na_prodejne_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label na_prodejne_price_novat/}
+								{input na_prodejne_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<h4 class="panel-title">Platba kartou</h4>
+						</div>
+						<div class="panel-body">
+							<div class="form-group">
+								{label kartou_price/}
+								{input kartou_price, 'class' => 'form-control'}
+							</div>
+							<div class="form-group">
+								{label kartou_price_novat/}
+								{input kartou_price_novat, 'class' => 'form-control'}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div class="form-group">
+		<input n:name="send" class="btn btn-primary btn-lg pull-right">
+	</div>
+</form>
+

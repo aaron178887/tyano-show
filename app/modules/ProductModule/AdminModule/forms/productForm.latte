@@ -1,0 +1,225 @@
+<div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+				<h4 class="modal-title">Úprava obrázku</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="thumbnail gallery-image text-center" id="editImageView" style="width: 160px; height: 160px; cursor: default;"></div>
+				</div>
+				<form action="#" id="editForm">
+					<div class="form-group">
+						<label for="imageDescription">Popis:</label>
+						{foreach $locales as $locale}
+							<input id="imageDescription_{$locale|noescape}" class="form-control" type="text" data-translate="1" data-locale="{$locale|noescape}">
+						{/foreach}
+						<input id="imageID" type="hidden">
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<a class="btn btn-default" data-dismiss="modal">Zavřít</a>
+				<a class="btn btn-primary" id="saveImage">Uložit</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<form role="form" n:name="productForm">
+
+	<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-flag"></i> Základní údaje</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{foreach $locales as $locale}
+				{php $name = $form->getControlName('name', $locale)}
+				<input n:name="$name" class="form-control">
+				{/foreach}
+			</div>
+			<div class="form-group">
+				{$form['slug']->getLabel()}
+				<div class="input-group">
+					<span class="input-group-addon">{link //:Front:Product:default, 'tmp'|replace:'tmp', ''}</span>
+					{foreach $locales as $locale}
+					{php $name = $form->getControlName('slug', $locale)}
+					<input n:name="$name" class="form-control">
+					{/foreach}
+				</div>
+			</div>
+			<div class="checkbox" n:ifset="$form['active']">
+				<label>
+					<input n:name="active">
+					{$form['active']->getLabelPart()->getText()}
+				</label>
+			</div>
+
+			<hr>
+			<div class="form-group">
+				{label category_id/}
+				{input category_id, class => 'form-control category-select'}
+			</div>
+
+			<hr>
+			<div class="form-group">
+				{label look/}
+				{input look, class => form-control}
+			</div>
+			<div class="form-group">
+				{label size/}
+				{input size, class => form-control}
+			</div>
+			<div class="form-group">
+				{label color/}
+				{input color, class => form-control}
+			</div>
+			<div class="form-group">
+				{label material/}
+				{input material, class => form-control}
+			</div>
+			<div class="form-group">
+				{label brand/}
+				{input brand, class => form-control}
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-dollar"></i> Cena</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label price/}
+				{input price, class => form-control}
+			</div>
+			<div class="form-group">
+				{label price_no_vat/}
+				{input price_no_vat, class => form-control}
+			</div>
+		</div>
+	</div>
+
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="panel-title">{$form['content']->getLabel()->getText()}</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{foreach $locales as $locale}
+				{php $name = $form->getControlName('content', $locale)}
+				<div class="ckeditor-container" data-locale="{$locale}">
+					<textarea n:name="$name" class="form-control ckeditor"></textarea>
+				</div>
+				{/foreach}
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title">{$form['package_content']->getLabel()->getText()}</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{foreach $locales as $locale}
+				{php $name = $form->getControlName('package_content', $locale)}
+				<div class="ckeditor-container" data-locale="{$locale}">
+					<textarea n:name="$name" class="form-control ckeditor"></textarea>
+				</div>
+				{/foreach}
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-upload"></i> Nahrát obrázky</h3>
+		</div>
+		<div class="panel-body">
+			{input images}
+			{control multipleFileUploader}
+			<input n:name="send" class="jfu-submit btn btn-primary pull-right btn-lg"/>
+		</div>
+	</div>
+	{snippet product}
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h3 class="panel-title"><i class="fa fa-fw fa-picture-o"></i> Obrázky</h3>
+		</div>
+		{ifset $images}{else}{php $images = []}{/ifset}
+		{if !count($images)}
+		<h5 class="text-center">U tohoto produktu zatím nejsou žádné obrázky.</h5>
+		{/if}
+		<div id="sortable">
+			<div n:foreach="$images as $image" class="thumbnail gallery-image" id="images-{$image->id}">
+				<div class="caption">
+					{if $image->description}
+					<h6>{$image->description}</h6>
+					{else}
+					<h6 class="badge">Žádný popisek</h6>
+					{/if}
+					<p>
+						<a href="" class="label label-primary editImage" {foreach
+						 $locales as $locale} {var $col=$presenter->localeManager->getColumnNameByLocale('description', $locale)}
+							data-description_{$locale|noescape}="{$image->$col|noescape}"
+							{/foreach}
+							data-id="{$image->id}"
+							data-thumb="{$basePath|noescape}/{img $image->name, $productImagesPath, 150x150}{if
+							$image->version}?version={$image->version}{/if}"><i class="fa fa-fw fa-pencil"></i>Upravit</a>
+						<a n:href="rotateImage!, $image->id" class="label label-primary ajax rotate-image-link"><i
+							 class="fa fa-fw fa-refresh"></i>Otočit</a>
+					</p>
+					<p>
+						<a class="btn btn-block btn-xs btn-warning" target="_blank" href="{$baseUrl}/{$productImagesPath}/{$image->name}{if $image->version}?version={$image->version}{/if}"><i
+							 class="fa fa-fw fa-eye"></i>Zobrazit</a>
+					</p>
+				</div>
+				<div style="background: url('{$basePath|noescape}/{img $image->name, $productImagesPath, 150x150}{if $image->version}?version={$image->version}{/if}') no-repeat center center; width: 150px; height: 150px;"></div>
+				<a href="#" class="image-caption-trigger btn btn-warning btn-xs" style="position: absolute; left: 3px;bottom: 3px; z-index: 2;"><i
+					 class="fa fa-fw fa-gear"></i></a>
+				<a data-confirm="Opravdu chcete odstranit tento obrázek?" n:href="deleteImage!, $image->id"
+				 class="btn btn-danger btn-xs ajax-confirm" style="position: absolute; right: 3px; bottom: 3px; z-index: 2;"><i
+					 class="fa fa-fw fa-trash-o"></i>Smazat</a>
+			</div>
+		</div>
+	</div>
+	{/snippet}
+	<div class="panel panel-info" n:if="$presenter->user->isAllowed('Settings', 'SEO')">
+		<div class="panel-heading">
+			<h2 class="panel-title"><i class="fa fa-fw fa-line-chart"></i> Optimalizace pro vyhledávače</h2>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{$form['title']->getLabel()}
+				{foreach $locales as $locale}
+				{php $name = $form->getControlName('title', $locale)}
+				<input n:name="$name" class="form-control">
+				{/foreach}
+				<span class="help-block">Max. 200 znaků.</span>
+			</div>
+			<div class="form-group">
+				{$form['keywords']->getLabel()}
+				{foreach $locales as $locale}
+				{php $name = $form->getControlName('keywords', $locale)}
+				<input n:name="$name" class="form-control">
+				{/foreach}
+				<span class="help-block">Jednotlivá klíčová slova oddělujte čárkou. Max. 200 znaků.</span>
+			</div>
+			<div class="form-group">
+				{$form['description']->getLabel()}
+				{foreach $locales as $locale}
+				{php $name = $form->getControlName(description, $locale)}
+				<input n:name="$name" class="form-control">
+				{/foreach}
+				<span class="help-block">Max. 200 znaků.</span>
+			</div>
+		</div>
+	</div>
+	<div class="form-group">
+		<input n:name="send" class="jfu-submit btn btn-primary pull-right btn-lg"/>
+	</div>
+</form>

@@ -1,0 +1,81 @@
+<script src="{$basePath}/adminAssets/js/jquery.ui.widget.js"></script>
+<script src="{$basePath}/adminAssets/js/jquery.fileupload.js"></script>
+<script>
+    $(document).ready(function(){
+
+        var formSubmitted = false;
+        var filesIncluded = false;
+
+        var $button = $('.jfu-submit');
+
+        $button.click(function(e){
+            e.preventDefault();
+
+            var form = $(this).parents('form');
+            if ( formSubmitted || !Nette.validateForm(form[0]) )
+                return;
+
+            formSubmitted = true;
+
+            $button.css('backgroundColor', '#9a9a9a');
+            $button.css('cursor', 'default');
+
+            if ( filesIncluded ) {
+                $button.trigger('formSubmit');
+            }
+            else {
+                $button.parents('form').submit();
+            }
+        });
+
+
+        $('#{$inputID|noescape}').fileupload({
+            dataType: 'json',
+            formData : {},
+            url: '{$control->link('uploadChunk!')|noescape}',
+            sequentialUploads: true,
+            dropZone: $('#{$inputID|noescape}'),
+            autoUpload: false,
+            maxChunkSize: 10000000, // 10 MB
+            add: function (e, data) {
+                filesIncluded = true;
+
+                $.each(data.files, function (index, file) {
+                    var abortBtn = $( '<a/>' )
+                        .attr('href', 'javascript:void(0)')
+                        .addClass('btn btn-danger btn-xs')
+                        .append('<i class="fa fa-fw fa-remove"></i>')
+                        .append('Odebrat')
+                        .click( function() {
+                            data.context.remove();
+                            data.files.length = 0;
+                        } );
+
+                    var row = $('<tr>');
+                    data.context = row.appendTo('#jfu-files');
+                    data.context.append($('<td/>').append(file.name));
+                    //data.context.append($('<td/>').append(abortBtn));
+                });
+
+                $button.on('formSubmit', function(){
+                    data.submit();
+                });
+            },
+            progressall: function (e, data) {
+                var progress = parseInt(data.loaded / data.total * 100, 10);
+                $('.progress .progress-bar').css('width', progress + '%');
+                $('.progress .progress-bar span').text(progress + '%');
+            },
+            done: function (e, data) {
+                for ( record in data.result['{$inputName|noescape}'] ) {
+                    $button.parents('form').append('<input type="hidden" name="fileNames[]" value="' + data.result['{$inputName|noescape}'][record].name + '"/>')
+                }
+            },
+            stop: function (e, data) {
+                $('#{$inputID|noescape}').val('');
+                $button.parents('form').submit();
+            }
+        });
+
+    });
+</script>

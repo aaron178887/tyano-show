@@ -1,0 +1,34 @@
+services:
+	-
+		class: CMS\Model\SlideManager
+		setup:
+			- setImagePath(%moduleParams.slide.imagePath%)
+			- setImageProductPath(%moduleParams.slide.imageProductPath%)
+	-
+		class: CMS\AdminModule\Forms\SlideForm
+		implement: CMS\AdminModule\Forms\ISlideFormFactory
+
+parameters:
+	moduleParams:
+		slide:
+			imagePath: %UPLOADS_DIR%/slide
+			imageProductPath: %UPLOADS_DIR%/slide-product
+
+	menu:
+		slide:
+			name: HP slidy
+			link: Slide:default
+			icon: fa-map-o
+			active: Slide:*
+			order: 5
+			submenu:
+				default:
+					name: HP slidy
+					link: Slide:default
+					icon: fa-map-o
+					active: Slide:default
+				new:
+					name: Nový slide
+					link: Slide:new
+					icon: fa-plus
+					active: Slide:new

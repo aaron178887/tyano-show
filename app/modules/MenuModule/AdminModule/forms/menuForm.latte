@@ -1,0 +1,34 @@
+<form role="form" n:name="menuForm">
+
+	<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+	<div class="panel panel-primary" n:ifset="$form['name']">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-flag"></i> Základní údaje</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{$form['name']->getLabel()}
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName('name', $locale)}
+					<input n:name="$name" class="form-control">
+				{/foreach}
+			</div>
+			<div class="form-group" n:ifset="$form['section']">
+				{$form['section']->getLabel()}
+				<select n:name="section" class="form-control"></select>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="active">
+					{$form['active']->getLabelPart()->getText()}
+				</label>
+			</div>
+		</div>
+	</div>
+	{control menuAssignable}
+
+	<div class="form-group">
+		<input n:name="send" class="btn btn-primary btn-lg pull-right">
+	</div>
+</form>

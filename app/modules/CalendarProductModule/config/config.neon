@@ -1,0 +1,39 @@
+services:
+	-
+		class: CMS\Model\CalendarProductManager
+		setup:
+			- setProductImages
+			- setImagesPath(%moduleParams.calendarProduct.imagesPath%)
+	- \CMS\Model\CalendarProductImageManager
+	-
+		class: CMS\AdminModule\Forms\CalendarProductForm
+		implement: CMS\AdminModule\Forms\ICalendarProductFormFactory
+
+parameters:
+	moduleParams:
+		calendarProduct:
+			imagesPath: %UPLOADS_DIR%/calendar-product
+
+	frontFilterTable:
+		cs:
+			produkt-do-kalendar: CalendarProduct
+
+	menu:
+		calendarProduct:
+			name: Produkty do kalendáře
+			link: CalendarProduct:default
+			icon: fa-female
+			active: CalendarProduct:*
+			order: 3
+			permission: [CalendarProduct, default]
+			submenu:
+				default:
+					name: Produkty do kalendáře
+					link: CalendarProduct:default
+					icon: fa-female
+					active: CalendarProduct:default
+				new:
+					name: Nový produkt
+					link: CalendarProduct:new
+					icon: fa-plus
+					active: CalendarProduct:new

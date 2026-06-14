@@ -1,0 +1,132 @@
+<form role="form" n:name="newsForm">
+
+	<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-flag"></i> Základní údaje</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label name/}
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName('name', $locale)}
+					<input n:name="$name" class="form-control">
+				{/foreach}
+			</div>
+			<div class="form-group">
+				{$form['slug']->getLabel()}
+				<div class="input-group">
+					<span class="input-group-addon">{link //:Front:News:default, 'tmp'|replace:'tmp', ''}</span>
+					{foreach $locales as $locale}
+						{php $name = $form->getControlName('slug', $locale)}
+						<input n:name="$name" class="form-control">
+					{/foreach}
+				</div>
+			</div>
+			<div class="form-group">
+				{$form['published']->getLabel()}
+				<div class="input-group">
+					<input n:name="published" class="form-control dtpicker">
+					<span class="input-group-addon"><i class="fa fa-fw fa-calendar"></i></span>
+				</div>
+				<span class="help-block">Pokud políčko zůstane prázdné, nastaví se automaticky aktuální datum a čas.</span>
+			</div>
+			<div class="checkbox" n:ifset="$form['active']">
+				<label>
+					<input n:name="active">
+					{$form['active']->getLabelPart()->getText()}
+				</label>
+			</div>
+			<div class="checkbox">
+				<label>
+					<input n:name="hp">
+					{$form['hp']->getLabelPart()->getText()}
+				</label>
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h4 class="panel-title"><i class="fa fa-fw fa-image"></i> Obrázek</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{label image/}
+				{input image}
+			</div>
+			<div n:if="$presenter->action == edit && $article->image" class="thumbnail">
+				<a href="{$baseUrl|noescape}/{$newsImagesPath}/{$article->image}" target="_blank">
+					<img src="{$basePath|noescape}/{img $article->image, $newsImagesPath, 150x150}" alt="">
+				</a>
+			</div>
+			<a n:href="deleteImage!, $article->id" n:if="$presenter->action == edit && $article->image" class="btn btn-danger"><i class="fa fa-fw fa-remove"></i> Smazat obrázek</a>
+		</div>
+	</div>
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="panel-title">{$form['perex']->getLabel()->getText()}</h4>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName('perex', $locale)}
+					<div class="ckeditor-container" data-locale="{$locale}">
+						<textarea n:name="$name" rows="5" class="form-control"></textarea>
+					</div>
+				{/foreach}
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-default">
+		<div class="panel-heading">
+			<h4 class="panel-title">{$form['content']->getLabel()->getText()}</h4>
+		</div>
+		<div class="panel-body">
+			{control assignItem}
+			<hr/>
+			<div class="form-group">
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName('content', $locale)}
+					<div class="ckeditor-container" data-locale="{$locale}">
+						<textarea n:name="$name" class="form-control ckeditor"></textarea>
+					</div>
+				{/foreach}
+			</div>
+		</div>
+	</div>
+	<div class="panel panel-info" n:if="$presenter->user->isAllowed('Settings', 'SEO')">
+		<div class="panel-heading">
+			<h2 class="panel-title"><i class="fa fa-fw fa-line-chart"></i> Optimalizace pro vyhledávače</h2>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{$form['title']->getLabel()}
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName('title', $locale)}
+					<input n:name="$name" class="form-control">
+				{/foreach}
+				<span class="help-block">Max. 200 znaků.</span>
+			</div>
+			<div class="form-group">
+				{$form['keywords']->getLabel()}
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName('keywords', $locale)}
+					<input n:name="$name" class="form-control">
+				{/foreach}
+				<span class="help-block">Jednotlivá klíčová slova oddělujte čárkou. Max. 200 znaků.</span>
+			</div>
+			<div class="form-group">
+				{$form['description']->getLabel()}
+				{foreach $locales as $locale}
+					{php $name = $form->getControlName(description, $locale)}
+					<input n:name="$name" class="form-control">
+				{/foreach}
+				<span class="help-block">Max. 200 znaků.</span>
+			</div>
+		</div>
+	</div>
+	<div class="form-group">
+		<input n:name="send" class="btn btn-primary btn-lg pull-right">
+	</div>
+</form>

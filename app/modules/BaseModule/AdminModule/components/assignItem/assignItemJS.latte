@@ -1,0 +1,34 @@
+<script>
+	$(document).ready(function () {
+		$(document).on('click', '.showModal', function(){
+			var link = $(this).data('link');
+			$('#assignItemModal .modal-title').text($(this).data('title'));
+			$.nette.ajax({
+				url: link,
+				success: function(){
+					$('#assignItemModal').modal('show');
+				}
+			})
+		});
+	});
+
+	function hideModal(){
+		$('#assignItemModal').modal('hide');
+	}
+
+	function assignItemCallbackText(data){
+		CKEDITOR.instances[getControlName({$editorID})].insertText(data);
+		hideModal();
+	}
+
+	function assignItemCallbackHtml(data){
+		CKEDITOR.instances[getControlName({$editorID})].insertHtml(data);
+		hideModal();
+	}
+
+</script>
+{snippet assignItemJS}
+{ifset $control['selected']}
+{control selected:JS}
+{/ifset}
+{/snippet}

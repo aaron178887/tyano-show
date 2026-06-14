@@ -1,0 +1,7 @@
+parameters:
+	frontFilterTable:
+		cs:
+			ikabinka: Cabin
+	moduleParams:
+		cabin:
+			imagePath: %UPLOADS_DIR%/cabin

@@ -1,0 +1,22 @@
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Hodnocení šatů od {$values->name} na webu TyANO.cz</title>
+</head>
+<body>
+<p>{$values->name} Vám odesíla své hodnocení <a n:href="//Favorite:default">Vašeho výběrů šatů</a> ze salónu TYANO.</p>
+<p><strong>Vzkaz</strong>: {$values->message}</p>
+<table border="1">
+    <tr>
+        <th style="padding: 5px;">Šaty</th>
+        <th style="padding: 5px;">Hodnocení</th>
+    </tr>
+    <tr n:foreach="$listProducts as $listProduct">
+        <td style="padding: 5px;"><a n:href="//Catalogue:default, categorySlug => \CMS\Model\CatalogueManager::CATEGORY_SLUG[$listProduct->catalogue->category], id => $listProduct->catalogue->slug">{$listProduct->catalogue->name}</a></td>
+        <td style="padding: 5px; text-align: center;">{ifset $votes[$listProduct->id]}{$votes[$listProduct->id]}{else}Nehodnoceno{/ifset}</td>
+    </tr>
+</table>
+<br />
+<p n:if="$list->message">{$list->message}</p>
+</body>
+</html>

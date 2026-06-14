@@ -1,0 +1,588 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xml:lang="cs" xmlns="http://www.w3.org/1999/xhtml" lang="cs">
+<head>
+    <title>Schválení objednávky na webu TyANO.cz</title>
+    <meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+    <meta content="application/xhtml+xml; charset=UTF-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="date=no" />
+    <meta name="format-detection" content="address=no" />
+    <meta name="format-detection" content="email=no" />
+</head>
+<body style="margin: 0px; padding: 0px;">
+	<table width="100%" align="center" bgcolor="#f9f7f2" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif; line-height: normal;"><tbody><tr><td>
+        <table class="wrap" width="640" align="center" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td>
+            <table class="wrap" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td>
+
+                <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tbody>
+                        <tr><td height="24" colspan="2"></td></tr>
+                        <tr>
+                            <td width="164">
+                                <img src="{$baseUrl}/img/email/logo.png" alt="TyAno" width="164" height="82" style="display: block" />
+                            </td>
+                            <td align="right">
+                                <table cellpadding="0" cellspacing="0" border="0">
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <img src="{$baseUrl}/img/email/phone.png" alt="" width="15" height="15" style="display: block" />
+                                            </td>
+                                            <td width="4"></td>
+                                            <td>
+                                                <a href="tel:+420602747745" style="text-decoration: none !important; text-decoration: none; font-family: Arial, sans-serif; color: #000; font-size: 13px;">+420 <strong>602 747 745</strong></a>
+                                            </td>
+                                        </tr>
+                                        <tr><td height="11" colspan="3"></td></tr>
+                                        <tr>
+                                            <td>
+                                                <img src="{$baseUrl}/img/email/pin.png" alt="" width="14" height="20" style="display: block" />
+                                            </td>
+                                            <td width="4"></td>
+                                            <td style="font-family: Arial, sans-serif; font-size: 13px;">Karla Nového 2409, Benešov</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr><td height="24" colspan="2"></td></tr>
+                    </tbody>
+                </table>
+
+                <table cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#ffffff"><tbody><tr><td>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-bottom: 1px solid #ebe6dc;">
+                        <tbody>
+                            <tr><td height="25" colspan="3"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td align="center" style="font-family: Arial, sans-serif; font-size: 26px; font-weight: bold;">Vaše objednávka byla vyřízena!</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="16" colspan="3"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td align="center" style="font-family: Arial, sans-serif; font-size: 15px;">Vaši objednávku ze dne <strong>{$order->submitted|date:'d. m. Y'}</strong> evidujeme pod číslem <strong>{$order->id}</strong>.</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="32" colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-bottom: 1px solid #ebe6dc;">
+                        <tbody>
+                            <tr><td height="30" colspan="17"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td>
+                                    <img src="{$baseUrl}/img/email/check.png" alt="" width="18" height="18" style="display: block" />
+                                </td>
+                                <td width="5"></td>
+                                <td style="font-family: Arial, sans-serif; font-size: 14px; white-space: nowrap;">Objednávka přijata</td>
+                                <td width="15"></td>
+                                <td>
+                                    <img src="{$baseUrl}/img/email/chevron-right.png" alt="" width="6" height="9" style="display: block" />
+                                </td>
+                                <td width="15"></td>
+                                <td>
+                                    <img src="{$baseUrl}/img/email/check.png" alt="" width="18" height="18" style="display: block" />
+                                </td>
+                                <td width="5"></td>
+                                <td style="font-family: Arial, sans-serif; font-size: 14px; white-space: nowrap;">Objednávka schválena</td>
+                                <td width="15"></td>
+                                <td>
+                                    <img src="{$baseUrl}/img/email/chevron-right.png" alt="" width="6" height="9" style="display: block" />
+                                </td>
+                                <td width="15"></td>
+                                <td>
+                                    <img src="{$baseUrl}/img/email/check.png" alt="" width="18" height="18" style="display: block" />
+                                </td>
+                                <td width="5"></td>
+                                <td style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; white-space: nowrap;">Objednávka vyřízena</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="30" colspan="17"></td></tr>
+                        </tbody>
+                    </table>
+
+                    {* Prevodem *}
+                    {if $order->payment == 0}
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                        <tbody>
+                            <tr><td height="34" colspan="3"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td align="center">
+                                    <table cellpadding="0" cellspacing="0" border="0" width="430">
+                                        <tbody>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste platbu <span style="color: #d3a85b;">převodem na účet</span></td>
+                                            </tr>
+                                            <tr><td height="10"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Vaši platbu evidujeme, objednávka je uhrazena.</td>
+                                            </tr>
+                                            <tr><td height="27"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste dopravu <span style="color: #d3a85b;">{$shipping}</span></td>
+                                            </tr>
+                                            <tr><td height="10"></td></tr>
+                                            {if ($order->shipping == 4)} {* By an e-mail *}
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Objednávku zašleme e-mailem.</td>
+                                                </tr>
+                                            {elseif ($order->shipping == 1) } {* Pick-up *}
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Zboží Vám bylo předáno na prodejně.</td>
+                                                </tr>
+                                            {else} {* else (ppl...) *}
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Objednávku jsme předali dopravci.</td>
+                                                </tr>
+                                            {/if}
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="34" colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+
+                    {* Na dobirku *}
+                    {if $order->payment == 1}
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                        <tbody>
+                            <tr><td height="34" colspan="3"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td align="center">
+                                    <table cellpadding="0" cellspacing="0" border="0" width="430">
+                                        <tbody>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste platbu <span style="color: #d3a85b;">na dobírku</span></td>
+                                            </tr>
+                                            <tr><td height="10"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Zboží uhradíte v hotovosti nebo kartou dle možností dopravce.</td>
+                                            </tr>
+                                            <tr><td height="27"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste dopravu <span style="color: #d3a85b;">{$shipping}</span></td>
+                                            </tr>
+                                            <tr><td height="10"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Objednávku jsme předali dopravci.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="34" colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+
+                    {* Platba na prodejne *}
+                    {if $order->payment == 2}
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                        <tbody>
+                            <tr><td height="34" colspan="3"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td align="center">
+                                    <table cellpadding="0" cellspacing="0" border="0" width="560">
+                                        <tbody>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste platbu <span style="color: #d3a85b;">na prodejně</span></td>
+                                            </tr>
+                                            <tr><td height="10"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Zboží bylo uhrazeno kartou nebo v hotovosti na prodejně.</td>
+                                            </tr>
+                                            <tr><td height="27"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste způsob doručení <span style="color: #d3a85b;">osobní odběr na prodejně</span></td>
+                                            </tr>
+                                            <tr><td height="10"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Zboží Vám bylo předáno na prodejně.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="34" colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+
+                    {* Kartou *}
+                    {if $order->payment == 3}
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                        <tbody>
+                            <tr><td height="34" colspan="3"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td align="center">
+                                    <table cellpadding="0" cellspacing="0" border="0" width="430">
+                                        <tbody>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste platbu <span style="color: #d3a85b;">on-line platební kartou</span></td>
+                                            </tr>
+                                            <tr><td height="10"></td></tr>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Zvolili jste platbu on-line. Vaši platbu evidujeme, objednávka je uhrazena.</td>
+                                            </tr>
+                                            <tr><td height="27"></td></tr>
+
+                                            {if ($order->shipping == 0 || $order->shipping == 2)}
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste dopravu <span style="color: #d3a85b;">{$shipping}</span></td>
+                                                </tr>
+                                                <tr><td height="10"></td></tr>
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Objednávku jsme předali dopravci.</td>
+                                                </tr>
+                                            {elseif ($order->shipping == 4)}
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste dopravu <span style="color: #d3a85b;">{$shipping}</span></td>
+                                                </tr>
+                                                <tr><td height="10"></td></tr>
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Objednávku zašleme e-mailem.</td>
+                                                </tr>
+                                            {else}
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold;">Zvolili jste způsob doručení <span style="color: #d3a85b;">osobní odběr na prodejně</span></td>
+                                                </tr>
+                                                <tr><td height="10"></td></tr>
+                                                <tr>
+                                                    <td align="center" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px;">Zboží Vám bylo předáno na prodejně.</td>
+                                                </tr>
+                                            {/if}
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="34" colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+
+                    {* Osobni odber *}
+                    {if $order->shipping == 1}
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#000000">
+                        <tbody>
+                            <tr>
+                                <td width="21"></td>
+                                <td>
+                                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                                        <tbody>
+                                            <tr><td height="17" colspan="3"></td></tr>
+                                            <tr>
+                                                <td colspan="3" style="font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; color: #ffffff;">Adresa prodejny TYANO</td>
+                                            </tr>
+                                            <tr><td height="11"></td></tr>
+                                            <tr>
+                                                <td style="font-family: Arial, sans-serif; font-size: 12px; color: #ffffff;">
+                                                    <strong>Karla Nového 2409<br />
+                                                        256 01  Benešov</strong><br /><br />
+                                                    <a href="mailto:tyano@tyano.cz" style="text-decoration: none !important; text-decoration: none; color: #ffffff;">tyano@tyano.cz</a><br />
+                                                    <a href="tel:+420602747745" style="text-decoration: none !important; text-decoration: none; color: #ffffff;">(+420) 602 747 745</a>
+                                                </td>
+                                                <td width="30"></td>
+                                                <td style="font-family: Arial, sans-serif; font-size: 12px; color: #ffffff;">
+                                                    <strong>Pondělí–Pátek</strong><br />
+                                                    8:00–16:00<br /><br />
+                                                    <strong>Sobota</strong><br />
+                                                    po předchozí dohodě
+                                                </td>
+                                            </tr>
+                                            <tr><td height="16"></td></tr>
+                                            <tr>
+                                                <td style="line-height: 13px;">
+                                                    <a href="https://www.google.com/maps/place/Svatebn%C3%AD+sal%C3%B3n+TYANO/@49.7828591,14.6840519,17z/data=!3m1!4b1!4m5!3m4!1s0x470c7f43a0bc7f19:0xf19dd99fca887f71!8m2!3d49.7828557!4d14.6862406?hl=cs" style="text-decoration: none !important; text-decoration: none; font-family: Arial, sans-serif; color: #d3a85b; font-size: 12px; line-height: 13px;">
+                                                        <img src="{$baseUrl}/img/email/pin3.png" alt="" width="10" height="13" style="display: inline-block; margin-right: 3px; vertical-align: middle;" />
+                                                        Zobrazit prodejnu na mapě
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            <tr><td height="17" colspan="3"></td></tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="30"></td>
+                                <td width="216" valign="top">
+                                    <img src="{$baseUrl}/img/email/shop.jpg" alt="" width="216" height="173" style="display: block" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    {/if}
+
+                    {if ($order->shipping == 0 || $order->shipping == 2) && $order->package_number && $order->package_url}
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#000000">
+                        <tbody>
+                            <tr><td height="25" colspan="5"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td>
+                                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td style="font-family: Arial, sans-serif; font-size: 12px; color: #ffffff;">Číslo vašeho balíku je:</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-family: Arial, sans-serif; font-size: 25px; font-weight: bold; color: #d3a85b;">{$order->package_number}</td>
+                                            </tr>
+                                            <tr><td height="15"></td></tr>
+                                            <tr>
+                                                <td style="font-family: Arial, sans-serif; font-size: 12px; color: #ffffff;">Pomocí služby sledování balíku, který nabízí dopravce, můžete sledovat cestu vaší zásilky z pohodlí domova.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="30"></td>
+                                <td width="210">
+                                    <a href="{$order->package_url}" style="font-family: Arial, sans-serif; display: inline-block; color: #fff; background-color: #d3a85b; font-size: 12px; font-weight: bold; line-height: 14px; border-color: #d3a85b; border-width: 21px 32px; border-style: solid; text-decoration: none !important; text-decoration: none;">
+                                        <span style="color: #fff; text-decoration: none !important; text-decoration: none;">
+                                            <img src="{$baseUrl}/img/email/pin2.png" alt="" width="10" height="14" style="display: inline-block; margin-right: 6px; vertical-align: middle;" />
+                                            SLEDOVÁNÍ BALÍKU
+                                        </span>
+                                    </a>
+                                </td>
+                                <td width="56"></td>
+                            </tr>
+                            <tr><td height="25" colspan="5"></td></tr>
+                        </tbody>
+                    </table>
+                    {/if}
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-bottom: 1px solid #ebe6dc;">
+                        <tbody>
+                            <tr><td height="24" colspan="5"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td width="19">
+                                    <img src="{$baseUrl}/img/email/basket.png" alt="" width="19" height="15" style="display: block" />
+                                </td>
+                                <td width="4"></td>
+                                <td style="font-family: Arial, sans-serif; font-size: 18px;">Souhrn vaší objednávky</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="15" colspan="5"></td></tr>
+                        </tbody>
+                    </table>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                        <tbody>
+                            {foreach $products AS $product}
+                                {var $discountPrice = null}
+                                {if $product->discount}
+                                    {var $discountPrice = $presenter->calculateDiscountPrice($product->price, $product->discount)}
+                                {/if}
+                                <tr><td height="11" colspan="9" style="font-size: 1px; line-height: 1px;"></td></tr>
+                                <tr>
+                                    <td width="21"></td>
+                                    <td width="55">
+                                        {var $image = $presenter->getProductImage($product->product_id)}
+                                        {if $image}
+                                            <img src="{$baseUrl}/{img $image->name, $productPath/$product->product_id, 80x95}" alt="" class="basketItem_image" width="80" height="95" />
+                                        {/if}
+                                    </td>
+                                    <td width="13"></td>
+                                    <td style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">{$product->name}</td>
+                                    <td width="13"></td>
+                                    <td width="52" align="right" style="font-family: Arial, sans-serif; font-size: 14px;">{$product->amount} ks</td>
+                                    <td width="13"></td>
+                                    <td width="82" align="right" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">
+                                        {if $discountPrice !== null}
+                                            {if $product->discount !== 100}
+                                                <span style="font-family: Arial, sans-serif; font-size: 11px; text-decoration: line-through;">{$product->price*$product->amount|number:0,'.',' '} Kč</span>
+                                                <br />
+                                            {/if}
+                                            {$discountPrice*$product->amount|number:0,'.',' '} Kč
+                                        {else}
+                                            {$product->price*$product->amount|number:0,'.',' '} Kč
+                                        {/if}
+                                    </td>
+                                    <td width="21"></td>
+                                </tr>
+                                <tr><td height="11" colspan="9" style="border-bottom: 1px solid #ebe6dc; font-size: 1px; line-height: 1px;"></td></tr>
+                            {/foreach}
+
+                            {* SLEVA *}
+                            {if $order->discount > 0}
+                            <tr><td height="11" colspan="9" style="font-size: 1px; line-height: 1px;"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td colspan="3" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">Sleva</td>
+                                <td width="13"></td>
+                                <td width="52"></td>
+                                <td width="13"></td>
+                                <td width="82" align="right" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">{$order->discount|number:0,'.',' '}  Kč</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="16" colspan="9" style="border-bottom: 1px solid #ebe6dc;"></td></tr>
+                            {/if}
+                            {* SLEVA *}
+
+                            {* DOPRAVA *}
+                            <tr><td height="11" colspan="9" style="font-size: 1px; line-height: 1px;"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td colspan="3" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">
+                                    {$shipping}
+                                    {if $order->shipping == 2}<span style="font-weight: 400; display: inline-block; margin-left: 13px;">{$order->zasilkovna_name}</span>{/if}
+                                    {if $order->shipping == 1}<span style="font-weight: 400; display: inline-block; margin-left: 13px;">Karla Nového 2409, Benešov</span>{/if}
+                                </td>
+                                <td width="13"></td>
+                                <td width="52"></td>
+                                <td width="13"></td>
+                                <td width="82" align="right" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">{$shippingPrice|number:0,'.',' '} Kč</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="16" colspan="9" style="border-bottom: 1px solid #ebe6dc;"></td></tr>
+                            {* DOPRAVA *}
+
+                            {* PLATBA *}
+                            <tr><td height="11" colspan="9" style="font-size: 1px; line-height: 1px;"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td colspan="3" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">{$payment}</td>
+                                <td width="13"></td>
+                                <td width="52"></td>
+                                <td width="13"></td>
+                                <td width="82" align="right" style="font-family: Arial, sans-serif; font-size: 14px; font-weight: bold;">{$paymentPrice|number:0,'.',' '} Kč</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="16" colspan="9"></td></tr>
+                            {* PLATBA *}
+                        </tbody>
+                    </table>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#d3a85b">
+                        <tbody>
+                            <tr><td height="24" colspan="5"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td style="font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; color: #fff;">Celková cena objednávky</td>
+                                <td width="20"></td>
+                                <td align="right" style="font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; color: #fff;">{$totalPrice|number:0,'.',' '} Kč</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="3" colspan="5" style="font-size: 1px; line-height: 1px;"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; color: #fff;">Cena bez DPH</td>
+                                <td width="20"></td>
+                                <td align="right" style="font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; color: #fff;">{$totalPriceNoVat|number:2,'.',' '} Kč</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="24" colspan="5"></td></tr>
+                        </tbody>
+                    </table>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-bottom: 1px solid #ebe6dc;">
+                        <tbody>
+                            <tr><td height="33" colspan="5"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td width="15">
+                                    <img src="{$baseUrl}/img/email/paper.png" alt="" width="15" height="18" style="display: block" />
+                                </td>
+                                <td width="6"></td>
+                                <td style="font-family: Arial, sans-serif; font-size: 18px;">Dodací a fakturační údaje</td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="15" colspan="5"></td></tr>
+                        </tbody>
+                    </table>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-bottom: 1px solid #ebe6dc;">
+                        <tbody>
+                            <tr><td height="26" colspan="5"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td width="255" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px; vertical-align: top;">
+                                    <strong style="font-size: 14px;">Dodací údaje</strong><br /><br />
+                                    {$order->name}<br />
+                                    {$order->street}<br />
+                                    {$order->zipcode} {$order->city}<br /><br />
+                                    Telefon: {$order->phone}<br />
+                                    Email: {$order->email}
+
+                                    {if $order->note}
+                                        <br /><br />
+                                        Poznámka:<br />
+                                        {$order->note}
+                                    {/if}
+                                </td>
+                                <td width="48"></td>
+                                <td width="255" style="font-family: Arial, sans-serif; font-size: 13px; line-height: 22px; vertical-align: top;">
+                                    <strong style="font-size: 14px;">Fakturační údaje</strong><br /><br />
+                                    {$order->invoice_company}<br />
+                                    {$order->invoice_street}<br />
+                                    {$order->invoice_zipcode} {$order->invoice_city}<br /><br />
+                                    {if $order->invoice_ic}IČ: {$order->invoice_ic}<br />{/if}
+                                    {if $order->invoice_dic}DIČ: {$order->invoice_dic}{/if}
+                                </td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="34" colspan="5"></td></tr>
+                        </tbody>
+                    </table>
+
+                    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                        <tbody>
+                            <tr><td height="31" colspan="3"></td></tr>
+                            <tr>
+                                <td width="21"></td>
+                                <td align="center">
+                                    <table cellpadding="0" cellspacing="0" border="0" width="360">
+                                        <tbody>
+                                            <tr>
+                                                <td align="center" style="font-family: Arial, sans-serif; font-size: 18px; line-height: 26px;">
+                                                    Ještě jednou děkujeme za vaši objednávku
+                                                    a přejeme příjemný den.<br /><br />
+                                                    S pozdravem,<br />
+                                                    tým TYANO
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="21"></td>
+                            </tr>
+                            <tr><td height="39" colspan="3"></td></tr>
+                        </tbody>
+                    </table>
+
+                </td></tr></tbody></table>
+
+                <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tbody>
+                        <tr><td height="27" colspan="3"></td></tr>
+                        <tr>
+                            <td width="21"></td>
+                            <td align="center" style="font-family: Arial, sans-serif; font-size: 12px; line-height: 18px; color: #bbb2a1;">
+                                Toto je automaticky generovaný email, prosíme, neodpovídejte na něj.<br />
+                                V případě potřeby se na nás obraťte na <a href="tel:602 747 745" style="text-decoration: none !important; text-decoration: none; color: #bbb2a1;">602 747 745</a> nebo <a href="mailto:tyano@tyano.cz" style="text-decoration: none !important; text-decoration: none; color: #bbb2a1;">tyano@tyano.cz</a>
+                            </td>
+                            <td width="21"></td>
+                        </tr>
+                        <tr><td height="27" colspan="3"></td></tr>
+                    </tbody>
+                </table>
+
+            </td></tr></tbody></table>
+        </td></tr></tbody></table>
+    </td></tr></tbody></table>
+</body>
+</html>

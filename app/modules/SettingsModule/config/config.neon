@@ -1,0 +1,13 @@
+services:
+	- CMS\Model\SystemSettingsManager
+
+parameters:
+	menu:
+		settings:
+			name: Nastavení
+			link: Settings:default
+			icon: fa-gear
+			active: Settings:*
+			order: 15
+			permission: [Settings, default]
+			submenu: []

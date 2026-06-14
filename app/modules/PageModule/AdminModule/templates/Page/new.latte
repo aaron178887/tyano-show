@@ -1,0 +1,30 @@
+{block title}Nová stránka - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-file-text"></i> Nová stránka</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-file-text"></i> <a n:href="Page:default">Stránky</a></li>
+    <li class="active"><i class="fa fa-file-text"></i> Nová stránka</li>
+</ol>
+{/block}
+
+{block styles}
+{include datepickerCSS}
+{/block}
+
+{block scripts}
+<script src="{$baseUrl}/{$adminAssetsFolder}/3rdparty/ckeditor/ckeditor.js"></script>
+{foreach $locales as $locale}
+	{control ajaxSlugGenerator-$locale}
+{/foreach}
+{control assignItem:JS}
+{include datepickerJS}
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	{snippetArea pageForm}
+	{include '../../forms/pageForm.latte'}
+	{/snippetArea}
+</div>
+{/block}

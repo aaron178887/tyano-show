@@ -1,0 +1,8 @@
+services:
+	- \CMS\Model\FavoriteManager
+	- \CMS\Model\FavoriteCatalogueManager
+
+parameters:
+	frontFilterTable:
+		cs:
+			oblibene: Favorite

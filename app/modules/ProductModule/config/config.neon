@@ -1,0 +1,62 @@
+services:
+	-
+		class: CMS\Model\ProductManager
+		setup:
+			- setProductImages
+			- setImagesPath(%moduleParams.product.imagesPath%)
+	- \CMS\Model\ProductImageManager
+	-
+		class: CMS\AdminModule\Forms\ProductForm
+		implement: CMS\AdminModule\Forms\IProductFormFactory
+	-
+		class: CMS\AdminModule\Forms\CuponForm
+		implement: CMS\AdminModule\Forms\ICuponFormFactory
+	- \CMS\Model\ProductCategoryManager
+	- \CMS\Model\ProductReviewManager
+	- \CMS\Model\CuponManager
+	- \CMS\Model\CuponProductManager
+
+parameters:
+	moduleParams:
+		product:
+			imagesPath: %UPLOADS_DIR%/product
+
+	frontFilterTable:
+		cs:
+			produkt: Product
+
+	menu:
+		product:
+			name: Produkty
+			link: Product:default
+			icon: fa-female
+			active: Product:* | ProductCategory:* | Cupon:*
+			order: 3
+			permission: [Product, default]
+			submenu:
+				default:
+					name: Produkty
+					link: Product:default
+					icon: fa-female
+					active: Product:default
+				new:
+					name: Nový produkt
+					link: Product:new
+					icon: fa-plus
+					active: Product:new
+				productCategory:
+					name: Kategorie
+					link: ProductCategory:default
+					icon: fa-star
+					active: ProductCategory:*
+				cupon:
+					name: Slevové kódy
+					link: Cupon:default
+					icon: fa-star
+					active: Cupon:default
+				cuponNew:
+					name: Nový slevový kód
+					link: Cupon:new
+					icon: fa-plus
+					active: Cupon:new					
+

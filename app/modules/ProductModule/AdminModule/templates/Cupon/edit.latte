@@ -1,0 +1,130 @@
+{block title}{$cupon->code} - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-ticket"></i> {$cupon->code}</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-ticket"></i> <a n:href="Product:default">Kupón</a></li>
+    <li class="active"><i class="fa fa-ticket"></i> Úprava kupónu</li>
+</ol>
+{/block}
+
+{block styles}
+	<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/autocomplete.css">
+	{include datepickerCSS}
+{/block}
+
+{block scripts}
+	<script src="{$baseUrl}/{$adminAssetsFolder}/3rdparty/ckeditor/ckeditor.js"></script>
+    <script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.autocomplete.js"></script>
+	<script>
+		$(document).ready(function(){
+			$('.autocomplete.product').autocomplete({
+				preventBadQueries: false,
+				serviceUrl: {link autocomplete!},
+				onSelect: function(suggestion) {
+					$('input[name="product_id"]').val(suggestion.id);
+				}
+			});
+
+			$('.autocomplete.category').autocomplete({
+				preventBadQueries: false,
+				serviceUrl: {link autocompleteCategory!},
+				onSelect: function(suggestion) {
+					$('input[name="category_id"]').val(suggestion.id);
+				}
+			});					
+		});
+	</script>
+
+	{include datepickerJS}
+{/block}
+
+{block content}
+	<div class="col-lg-12">
+		{include '../../forms/cuponForm.latte'}
+
+		<br><br><br>
+
+		<form role="form" n:name="cuponProductForm">
+			<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<h4 class="panel-title"><i class="fa fa-fw fa-plus"></i> Přidat produkt</h4>
+				</div>
+				<div class="panel-body">
+					<div class="input-group">
+						<input type="text" class="form-control autocomplete product" placeholder="Zadejte jméno produktů...">
+						{input product_id, style => 'display: none;'}
+						<span class="input-group-btn">
+							<button n:name="send" class="btn btn-primary">Přidat</button>
+						</span>
+					</div>
+				</div>
+			</div>
+		</form>
+		
+		<div class="panel panel-primary">
+			<div class="panel-heading">
+				<h3 class="panel-title"><i class="fa fa-fw fa-star"></i> Produkty</h3>
+			</div>
+			<table class="table table-bordered table-striped">
+				<tr>
+					<th>Název produktu</th>
+					<th width="180px">Akce</th>
+				</tr>
+				<tr n:foreach="$products as $item">
+					<td>{$item->product->name}</td>
+					<td>
+						<a n:href="productDelete!, 'cuponID' => $cupon->id, 'productID' => $item->product->id" 
+						class="btn btn-danger btn-xs"><i class="fa fa-fw fa-trash"></i> Odstranit</a>
+					</td>
+				</tr>
+				<tr n:if="!count($products)">
+					<td colspan="2">Nenalezen žádný záznam.</td>
+				</tr>
+			</table>
+		</div>
+
+		<form role="form" n:name="cuponCategoryForm">
+			<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<h4 class="panel-title"><i class="fa fa-fw fa-plus"></i> Přidat kategorii</h4>
+				</div>
+				<div class="panel-body">
+					<div class="input-group">
+						<input type="text" class="form-control autocomplete category" placeholder="Zadejte jméno kategorie...">
+						{input category_id, style => 'display: none;'}
+						<span class="input-group-btn">
+							<button n:name="send" class="btn btn-primary">Přidat</button>
+						</span>
+					</div>
+				</div>
+			</div>
+		</form>
+
+		<div class="panel panel-primary">
+			<div class="panel-heading">
+				<h3 class="panel-title"><i class="fa fa-fw fa-star"></i> Kategorie</h3>
+			</div>
+			<table class="table table-bordered table-striped">
+				<tr>
+					<th>Název kategorie</th>
+					<th width="180px">Akce</th>
+				</tr>
+				<tr n:foreach="$categories as $item">
+					<td>{$item->ref('product_category', 'category_id')->name}</td>
+					<td>
+						<a n:href="categoryDelete!, 'cuponID' => $cupon->id, 'categoryID' => $item->category_id" 
+						class="btn btn-danger btn-xs"><i class="fa fa-fw fa-trash"></i> Odstranit</a>
+					</td>
+				</tr>
+				<tr n:if="!count($categories)">
+					<td colspan="2">Nenalezen žádný záznam.</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+{/block}

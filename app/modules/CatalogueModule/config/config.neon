@@ -1,0 +1,61 @@
+services:
+	-
+		class: CMS\Model\CatalogueManager
+		setup:
+			- setCatalogueImages
+			- setCatalogueSizes
+			- setImagesPath(%moduleParams.catalogue.imagesPath%)
+			- setCabinPath(%moduleParams.catalogue.cabinPath%)
+	- \CMS\Model\CatalogueImageManager
+	- \CMS\Model\CatalogueSizeManager
+	-
+		class: CMS\AdminModule\Forms\CatalogueForm
+		implement: CMS\AdminModule\Forms\ICatalogueFormFactory
+	- \CMS\Model\BrandManager
+	- \CMS\Model\SizeManager
+	- \CMS\Model\CollectionManager
+
+parameters:
+	moduleParams:
+		catalogue:
+			imagesPath: %UPLOADS_DIR%/catalogue
+			cabinPath: %UPLOADS_DIR%/catalogue_cabin
+
+	frontFilterTable:
+		cs:
+			svatebni-saty: Catalogue
+
+	menu:
+		catalogue:
+			name: Katalog
+			link: Catalogue:default
+			icon: fa-female
+			active: Catalogue:* | Brand:* | Size:* | Collection:*
+			order: 3
+			permission: [Catalogue, default]
+			submenu:
+				default:
+					name: Produkty
+					link: Catalogue:default
+					icon: fa-female
+					active: Catalogue:default
+				new:
+					name: Nový produkt
+					link: Catalogue:new
+					icon: fa-plus
+					active: Catalogue:new
+				brand:
+					name: Značky
+					link: Brand:default
+					icon: fa-star
+					active: Brand:*
+				collection:
+					name: Kolekce
+					link: Collection:default
+					icon: fa-star
+					active: Collection:*
+				size:
+					name: Velikosti
+					link: Size:default
+					icon: fa-star
+					active: Size:*

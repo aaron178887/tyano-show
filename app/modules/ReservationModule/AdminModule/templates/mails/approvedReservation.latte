@@ -1,0 +1,29 @@
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Potvrzení rezervace z webu TyANO.cz</title>
+</head>
+<body>
+Dobrý den,<br>
+<br>
+rezervace, kterou evidujeme pod číslem <strong>{$reservation->id}</strong>, byla <strong>schválena</strong>.<br>
+<br>
+<br>
+<strong>Den</strong>: {$reservation->date->format('j.n.Y')}<br>
+<strong>Čas</strong>: {\CMS\Model\ReservationManager::$times[$reservation->time]}<br>
+<br>
+<strong>Jméno</strong>: {$reservation->name}<br>
+<strong>Telefon</strong>: {$reservation->phone}<br>
+<strong>E-mail</strong>: {$reservation->email}<br>
+<strong>Připravit všechny oblíbené šaty ze seznamu (vč. šatů na míru, o kterých uvažuji a budu je při zkoušce konzultovat)</strong>: {if $reservation->favorites}Ano{else}Ne{/if}<br>
+{if $reservation->favorites}
+<strong>Oblíbené šaty</strong>:<br>
+<ul>
+{foreach $favorites as $favorite}
+	<li><a n:href="//:Front:Catalogue:default, $favorite->slug">{$favorite->name}</a></li>
+{/foreach}
+</ul><br>
+{/if}
+<strong>Zpráva</strong>: {$reservation->message}<br>
+</body>
+</html>

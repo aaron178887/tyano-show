@@ -1,0 +1,19 @@
+<form role="form" n:name="watermarkForm">
+
+	<div n:foreach="$form->errors as $error" class="alert alert-danger">{$error}</div>
+
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<h2 class="panel-title">Vodoznak</h2>
+		</div>
+		<div class="panel-body">
+			<div class="form-group">
+				{$form['watermark']->getLabel()}
+				<input n:name="watermark">
+			</div>
+		</div>
+	</div>
+	<div class="form-group">
+		<input n:name="send" class="btn btn-primary btn-lg pull-right">
+	</div>
+</form>

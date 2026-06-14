@@ -1,0 +1,30 @@
+{block title}Vodoznak - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-tag"></i> Vodoznak</h1>
+<ol class="breadcrumb">
+	<li><i class="fa fa-picture-o"></i> <a n:href="Gallery:default">Galerie</a></li>
+    <li class="active"><i class="fa fa-tag"></i> Vodoznak</li>
+</ol>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	{if $watermark}
+	<div class="panel panel-success">
+		<div class="panel-heading">
+			<div class="panel-title">
+				<h2 class="panel-title">Aktuální vodoznak:</h2>
+			</div>
+		</div>
+		<div class="panel-body">
+			<div class="thumbnail">
+				<img src="{$basePath}/{$watermark}" />
+			</div>
+			<a class="btn btn-danger pull-right" n:href="deleteWatermark!"><i class="fa fa-fw fa-trash-o"></i> Smazat aktuální vodoznak</a>
+		</div>
+	</div>
+	{/if}
+	{include ../../forms/watermarkForm.latte}
+</div>
+{/block}

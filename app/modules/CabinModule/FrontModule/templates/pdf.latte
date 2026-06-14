@@ -1,0 +1,9 @@
+<body>
+{foreach $products as $product}
+	<h2>{$product['info']['name']}</h2>
+	<img src="{$product['img']|dataStream}">
+	{if !$iterator->last}
+		<pagebreak>
+	{/if}
+{/foreach}
+</body>

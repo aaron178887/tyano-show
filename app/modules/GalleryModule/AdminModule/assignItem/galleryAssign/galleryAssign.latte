@@ -1,0 +1,33 @@
+<style>
+	.gallerySelect tbody tr{
+		cursor: pointer;
+	};
+</style>
+<div class="text-right" style="margin-bottom: 10px;">
+	<a n:href="this" class="btn btn-warning ajax"><i class="fa fa-fw fa-refresh"></i>Obnovit</a>
+	<a href="{plink Gallery:new}" class="btn btn-primary" target="_blank"><i class="fa fa-fw fa-plus"></i>Vytvořit galerii</a>
+</div>
+{snippet}
+<div class="panel panel-primary">
+	<div class="panel-heading">
+		<h3 class="panel-title">Vyberte galerii</h3>
+	</div>
+		<table class="table table-hover gallerySelect">
+			<thead>
+			<tr>
+				<th>Název</th>
+				<th colspan="2">Obrázků v galerii</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr n:foreach="$galleries as $gallery" data-id="{$gallery->id}" title="Vybrat galerii">
+				<td>{$gallery->name}</td>
+				<td>{$gallery->images_count}</td>
+				<td>
+					<a href="{plink Gallery:edit, $gallery->id}" title="Zobrazit galerii" target="_blank" class="btn btn-xs btn-warning pull-right"><i class="fa fa-fw fa-eye"></i></a>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+</div>
+{/snippet}

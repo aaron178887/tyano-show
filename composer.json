@@ -1,0 +1,26 @@
+{
+	"name": "nette/sandbox",
+	"description": "The sandbox is a pre-packaged Nette Framework project, basic configured structure for your application.",
+	"homepage": "http://nette.org",
+	"type": "project",
+	"license": ["BSD-3-Clause", "GPL-2.0", "GPL-3.0"],
+	"authors": [{
+			"name": "David Grudl",
+			"homepage": "http://davidgrudl.com"
+		},
+		{
+			"name": "Nette Community",
+			"homepage": "http://nette.org/contributors"
+		}
+	],
+	"require": {
+		"php": ">= 7.3.0",
+		"nette/nette": "~2.4.0",
+		"kdyby/translation": "^2.5.0",
+		"jkuchar/multiplefileupload": "1.*",
+		"mpdf/mpdf": "^8.0"
+	},
+	"require-dev": {
+		"nette/tester": "~1.3"
+	}
+}

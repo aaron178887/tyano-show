@@ -1,0 +1,37 @@
+{block title}Nový kupón - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-ticket"></i> Nový kupón</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-ticket"></i> <a n:href="Product:default">Kupóny</a></li>
+    <li class="active"><i class="fa fa-ticket"></i> Nový kupón</li>
+</ol>
+{/block}
+
+{block styles}
+{include datepickerCSS}
+<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/autocomplete.css">
+{/block}
+
+{block scripts}
+    <script src="{$baseUrl}/{$adminAssetsFolder}/3rdparty/ckeditor/ckeditor.js"></script> 
+    <script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.autocomplete.js"></script>
+	<script>
+		$(document).ready(function(){
+			$('.autocomplete').autocomplete({
+				preventBadQueries: false,
+				serviceUrl: {link autocomplete!},
+				onSelect: function(suggestion) {
+					$('input[name="product_id"]').val(suggestion.id);
+				}
+			});
+		});
+	</script>
+    {include datepickerJS}
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	{include '../../forms/cuponForm.latte'}
+</div>
+{/block}

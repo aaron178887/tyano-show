@@ -1,0 +1,32 @@
+{*
+ * @version    $Id: template.phtml 2 2009-07-13 20:58:52Z david@grudl.com $
+ * @param Paginator $paginator
+ * @param array     $steps
+ *}
+
+{if $paginator->pageCount > 1}
+<ul class="pagination">
+	{if !$paginator->isFirst()}
+	<li><a href="{link this, 'page' => $paginator->getFirstPage()}" class="ajax">&lt;&lt;</a></li>
+	{else}
+	<li class="disabled"><span>&lt;&lt;</span></li>
+	{/if}
+
+	{if $paginator->getPage() - 1 >= $paginator->getFirstPage()}
+	<li><a href="{link this, 'page' => $paginator->getPage() - 1}" class="ajax">&lt;</a></li>
+	{else}
+	<li class="disabled"><span>&lt;</span></li>
+	{/if}
+	<li class="active"><span class="grid-current" data-lastpage="{$paginator->getLastPage()}">{$paginator->getPage()}</span></li>
+	{if $paginator->getPage() + 1 <= $paginator->getLastPage()}
+	<li><a href="{link this, 'page' => $paginator->getPage() + 1}" class="ajax">&gt;</a></li>
+	{else}
+	<li class="disabled"><span>&gt;</span></li>
+	{/if}
+	{if !$paginator->isLast()}
+	<li><a href="{link this, 'page' => $paginator->getLastPage()}" class="ajax">&gt;&gt;</a></li>
+	{else}
+	<li class="disabled"><span>&gt;&gt;</span></li>
+	{/if}
+</ul>
+{/if}

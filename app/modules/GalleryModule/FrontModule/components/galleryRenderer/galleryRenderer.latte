@@ -1,0 +1,13 @@
+{foreach $galleries as $gallery}
+<h2 n:if="$renderGalleryName">{$gallery->name}</h2>
+<div class="row">
+	<div class="col-xs-3" n:foreach="$gallery->related('gallery_image')->order('order ASC') as $image">
+		<a href="#" class="thumbnail">
+			<img data-src="{$basePath|noescape}/{$galleryPath|noescape}/{$gallery->id}/{$image->name|noescape}" alt="{$image->description}" src="{$basePath|noescape}/{img $image->name, $galleryPath/$gallery->id, 150x150}">
+		</a>
+	</div>
+</div>
+{/foreach}
+{if !count($galleries)}
+GALERIE NENALEZENA.
+{/if}

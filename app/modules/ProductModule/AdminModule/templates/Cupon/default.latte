@@ -1,0 +1,26 @@
+{block title}Výpis produktů - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-ticket"></i> Kupóny</h1>
+<ol class="breadcrumb">
+	<li class="active"><i class="fa fa-ticket"></i> Kupóny</li>
+</ol>
+{/block}
+
+{block styles}
+<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/grid/grid-bootstrap.css"/>
+{/block}
+
+{block scripts}
+	<script src="{$baseUrl}/{$adminAssetsFolder}/js/grid/jquery-ui.js"></script>
+	<script src="{$baseUrl}/{$adminAssetsFolder}/js/grid/grid.js"></script>
+	<script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.autocomplete.js"></script>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+
+	{control cuponGrid}
+
+</div>
+{/block}

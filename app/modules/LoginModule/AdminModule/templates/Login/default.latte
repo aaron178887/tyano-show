@@ -1,0 +1,25 @@
+<html>
+	<head>
+		<link rel="stylesheet" type="text/css" href="{$baseUrl}/{$adminAssetsFolder}/css/bootstrap/bootstrap.min.css">
+		<link rel="stylesheet" type="text/css" href="{$baseUrl}/{$adminAssetsFolder}/css/login.css">
+		<title>Přihlášení do administrace</title>
+	</head>
+	<body>
+		<div id="form">
+			<div class="logo-container">
+				<img src="{$baseUrl}/{$adminAssetsFolder}/images/logo.png" alt="Webovky123">
+			</div>
+			<h1>Administrace</h1>
+			<div n:foreach="$flashes as $flash" class="alert alert-{$flash->type}">{$flash->message}</div>
+			<hr>
+			{include ../../forms/loginForm.latte}
+			<hr>
+			<div class="text-center">
+				<a n:href="Password:default">Zapomenuté heslo</a>
+			</div>
+		</div>
+        <script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.js"></script>
+        <script src="{$baseUrl}/{$adminAssetsFolder}/js/login.js"></script>
+		<script src="{$baseUrl}/{$adminAssetsFolder}/js/netteForms.js"></script>
+	</body>
+</html>

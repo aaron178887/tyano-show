@@ -1,0 +1,79 @@
+.form-builder .created-inputs {
+	background-color: #ddd;
+	padding: 30px 50px;
+	margin-bottom: 20px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+}
+
+.form-builder .created-inputs .input {
+	list-style: none;
+}
+
+.form-builder .created-inputs .input .input-head {
+	background-color: #F6F6F6;
+	height: 50px;
+	line-height: 50px;
+	border-bottom: 1px solid #ddd;
+	cursor: pointer;
+}
+
+.form-builder .created-inputs .input .input-head .input-sortable {
+	height: 50px;
+	width: 50px;
+	cursor: move;
+	float: left;
+	line-height: 50px;
+	padding-left: 15px;
+}
+
+.form-builder .created-inputs .input .input-head .input-name {
+	font-size: 17px;
+	display: inline-block;
+	float: left;
+}
+
+.form-builder .created-inputs .input .input-head .input-delete {
+	float: right;
+	margin-right: 15px;
+	margin-top: 14px;
+}
+
+.form-builder .created-inputs .input-settings {
+	background-color: #FFF;
+	clear: both;
+	border-bottom: 1px solid #F2F2F2;
+	padding: 15px 20px;
+}
+
+.form-builder .created-inputs .input-settings .input-tabs {
+	list-style: none;
+	clear: both;
+}
+
+.form-builder .created-inputs .input-settings .input-tabs .input-tab {
+	float: left;
+	margin-right: 10px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.form-builder .created-inputs .input-settings .input-tabs .input-tab.active-tab {
+	background-color: #E8E8E8;
+	color: #000;
+	cursor: default;
+}
+
+.form-builder .created-inputs .input-settings .input-tab-content {
+	clear: both;
+	padding: 15px;
+}
+
+.form-builder .actions {
+	text-align: right;
+}
+
+.form-builder .validationRules {
+	padding: 20px;
+	background-color: #f8f8f8;
+}

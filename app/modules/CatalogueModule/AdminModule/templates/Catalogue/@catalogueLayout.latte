@@ -1,0 +1,84 @@
+{layout '../../../../BaseModule/AdminModule/templates/@layout.latte'}
+
+{block title}Katalog{/block}
+
+{block catalogueJS}
+<script>
+	$(document).ready(function(){
+
+		function applyCategory()
+		{
+			var value = $('.category-select').find('option:selected').val();
+
+			if ( value ) {
+				$('#category-inputs').removeClass('hidden');
+			}
+			else {
+				$('#category-inputs').addClass('hidden');
+			}
+			
+			//Prepinani viditelnosti checkboxu s velikostmi dle typu kategorie
+			if ( value == 0) {
+
+				$('#input-size .checkbox').hide();
+				$('#input-size .checkbox[data-weddingdress="1"]').show();
+
+			} else if ( value == 1 ) {
+
+				$('#input-size .checkbox').hide();
+				$('#input-size .checkbox[data-bridesmaiddress="1"]').show();
+
+			} else if ( value == 2 ) {
+
+				$('#input-size .checkbox').hide();
+				$('#input-size .checkbox[data-weddingovercoat="1"]').show();
+
+			} else if ( value == 3 ) {
+
+				$('#input-size .checkbox').hide();
+				$('#input-size .checkbox[data-bridesmaidovercoat="1"]').show();
+
+			} else if ( value == 5 ) {
+
+				$('#input-size .checkbox').hide();
+				$('#input-size .checkbox[data-eveningdress="1"]').show();
+
+			} else if ( value == 6 ) {
+
+				$('#input-size .checkbox').hide();
+				$('#input-size .checkbox[data-weddingdresstailored="1"]').show();
+
+			}
+
+		}
+
+		applyCategory();
+
+		$(document).on('change', '.category-select', applyCategory);
+	});
+</script>
+{/block}
+
+{block datepickerCSS}
+<link rel="stylesheet" href="{$baseUrl}/{$adminAssetsFolder}/css/datetimepicker/bootstrap-datetimepicker.min.css"/>
+{/block}
+
+{block datepickerJS}
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/datetimepicker/bootstrap-datetimepicker.min.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/datetimepicker/locales/bootstrap-datetimepicker.cs.js" charset="UTF-8"></script>
+<script type="text/javascript">
+	$(document).ready(function(){
+		$('.dtpicker').datetimepicker({
+			format: 'd.m.yyyy h:ii',
+			format: 'd.m.yyyy h:ii',
+			language:  'cs',
+			weekStart: 1,
+			todayBtn:  1,
+			autoclose: 1,
+			todayHighlight: 1,
+			startView: 2,
+			showMeridian: 1
+		});
+	});
+</script>
+{/block}

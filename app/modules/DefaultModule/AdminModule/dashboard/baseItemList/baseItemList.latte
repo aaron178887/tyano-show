@@ -1,0 +1,23 @@
+<div class="panel {$widgetParams['panel']}">
+    <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-fw {$widgetParams['icon']}"></i> {$widgetParams['text']}</h3>
+    </div>
+	{if count($rows)}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+				<th n:foreach="$columns as $column">{$column['label']}</th>
+            </tr>
+        </thead>
+        <tbody>
+			<tr n:foreach="$rows as $row">
+				<td n:foreach="$columns as $name => $values">{$row[$name]}</td>
+			</tr>
+        </tbody>
+    </table>
+    {else}
+	<div class="panel-body">
+		{$noResultsMessage}
+	</div>
+    {/if}
+</div>

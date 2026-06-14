@@ -1,0 +1,270 @@
+/* 
+Author: Start Bootstrap - http://startbootstrap.com
+'SB Admin' HTML Template by Start Bootstrap
+
+All Start Bootstrap themes are licensed under Apache 2.0. 
+For more info and more free Bootstrap 3 HTML themes, visit http://startbootstrap.com!
+*/
+
+/* ATTN: This is mobile first CSS - to update 786px and up screen width use the media query near the bottom of the document! */
+
+/* Global Styles */
+
+body {
+	margin-top: 50px;
+}
+
+#wrapper {
+	padding-left: 0;
+}
+
+#page-wrapper {
+	width: 100%;
+	padding: 5px 15px;
+}
+
+h1 {
+	font-weight: 200;
+	margin-bottom: 20px;
+}
+
+.btn-file {
+	position: relative;
+	overflow: hidden;
+}
+.btn-file input[type=file] {
+	position: absolute;
+	top: 0;
+	right: 0;
+	min-width: 100%;
+	min-height: 100%;
+	font-size: 100px;
+	text-align: right;
+	filter: alpha(opacity=0);
+	opacity: 0;
+	outline: none;
+	background: white;
+	cursor: inherit;
+	display: block;
+}
+
+a.itemCountLink:hover {
+	text-decoration: none;
+}
+
+#brand-footer {
+	color: #8a8a8a;
+	font-size: 12px;
+	position: fixed;
+	left: 0px;
+	bottom: 0px;
+	z-index: 9999;
+	background-color: #23272d;
+	width: 225px;
+	text-align: center;
+	height: 30px;
+	line-height: 30px;
+}
+
+@media (max-width: 767px) {
+	#brand-footer {
+		display: none;
+	}
+}
+
+/* Nav Messages */
+
+.messages-dropdown .dropdown-menu .message-preview .avatar,
+.messages-dropdown .dropdown-menu .message-preview .name,
+.messages-dropdown .dropdown-menu .message-preview .message,
+.messages-dropdown .dropdown-menu .message-preview .time {
+	display: block;
+}
+
+.messages-dropdown .dropdown-menu .message-preview .avatar {
+	float: left;
+	margin-right: 15px;
+}
+
+.messages-dropdown .dropdown-menu .message-preview .name {
+	font-weight: bold;
+}
+
+.messages-dropdown .dropdown-menu .message-preview .message {
+	font-size: 12px;
+}
+
+.messages-dropdown .dropdown-menu .message-preview .time {
+	font-size: 12px;
+}
+
+/* Nav Announcements */
+
+.announcement-heading {
+	font-size: 50px;
+	margin: 0;
+}
+
+.announcement-text {
+	margin: 0;
+}
+
+/* custom */
+
+.navbar .navbar-header .navbar-brand {
+	padding: 12px;
+}
+
+.navbar .navbar-header .navbar-brand img {
+	display: inline-block;
+}
+
+.navbar .navbar-header .navbar-brand span {
+	color: #FFF;
+	margin-left: 10px;
+}
+
+.navbar-inverse {
+	background-color: #23272d;
+	border-bottom: 1px solid #181b1f;
+}
+
+.navbar-inverse .side-nav {
+	background-color: #23272d;
+	padding-top: 1px;
+}
+
+.navbar-inverse .side-nav > li > a {
+	color: #808b9c;
+	border-left: 4px solid rgba(0, 0, 0, 0);
+	transition: all 0.2s ease 0s;
+}
+
+.navbar-inverse .side-nav > li.active > a,
+.navbar-inverse .side-nav > li > a:hover {
+	border-left: 4px solid #65b745;
+	color: #fff;
+}
+
+.navbar-inverse .side-nav > li > a:hover {
+	background-color: #23272d !important;
+}
+
+.navbar-inverse .side-nav > li.active > a,
+.navbar-inverse .side-nav > li.active > a:hover {
+	background-color: #6eb942 !important;
+}
+
+.navbar-inverse .side-nav > li.active > a > i {
+	color: #fff;
+}
+
+.navbar-inverse .side-nav .dropdown.open > a {
+	background-color: #23272d !important;
+}
+
+.navbar-inverse .side-nav .dropdown.open > a > i {
+	color: #fff;
+}
+
+.navbar-inverse .side-nav .dropdown.open > ul > li > a {
+	border-left: 4px solid rgba(0, 0, 0, 0);
+	transition: all 0.2s ease 0s;
+	height: 40px;
+	padding: 0px 0px 0px 38px;
+	line-height: 40px;
+	background-color: #2a2e36;
+}
+
+.navbar-inverse .side-nav .dropdown.open > ul > li > a:hover {
+	border-left: 4px solid #65b745;
+	background-color: #2a2e36;
+}
+
+.navbar-inverse .side-nav .dropdown.open > ul > li.active > a {
+	background-color: #181b1f;
+	color: #fff;
+	border-left: 4px solid #65b745;
+}
+
+/* Edit Below to Customize Widths > 768px */
+@media (min-width: 768px) {
+
+	/* Wrappers */
+	#wrapper {
+		padding-left: 225px;
+	}
+
+	#page-wrapper {
+		padding: 15px 25px;
+	}
+
+	/* Side Nav */
+	.side-nav {
+		margin-left: -225px;
+		left: 225px;
+		width: 225px;
+		position: fixed;
+		top: 50px;
+		height: 100%;
+		border-radius: 0;
+		border: none;
+		background-color: #222;
+		overflow-y: auto;
+	}
+
+	/* Bootstrap Default Overrides - Customized Dropdowns for the Side Nav */
+	.side-nav > li.dropdown > ul.dropdown-menu {
+		position: relative;
+		min-width: 225px;
+		margin: 0;
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		background-color: transparent;
+		box-shadow: none;
+		-webkit-box-shadow: none;
+	}
+
+	.side-nav > li.dropdown > ul.dropdown-menu > li > a {
+		color: #999999;
+		padding: 15px 15px 15px 25px;
+	}
+
+	.nav .open > a, .nav .open > a:focus {
+		border-color: #23272d;
+	}
+
+	.side-nav > li.dropdown > ul.dropdown-menu > li > a:hover,
+	.side-nav > li.dropdown > ul.dropdown-menu > li > a.active {
+		color: #fff;
+		background-color: #080808;
+	}
+
+	.side-nav > li > a {
+		width: 225px;
+	}
+
+	.navbar-inverse .navbar-nav > li > a:focus {
+		color: #999999;
+	}
+
+	.navbar-inverse .navbar-nav > li > a:hover {
+		background-color: #080808;
+	}
+
+	/* Nav Messages */
+	.messages-dropdown .dropdown-menu {
+		min-width: 300px;
+	}
+
+	.messages-dropdown .dropdown-menu li a {
+		white-space: normal;
+	}
+
+	.navbar-collapse {
+		padding-left: 15px !important;
+		padding-right: 15px !important;
+	}
+
+}

@@ -1,0 +1,90 @@
+{block title}Slovník - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-language"></i> Slovník</h1>
+<ol class="breadcrumb">
+    <li class="active"><i class="fa fa-language"></i> Slovník</li>
+</ol>
+{/block}
+
+{block scripts}
+<script>
+    $(document).ready(function(){
+        $(document).on('click', '.import', function(e){
+            e.preventDefault();
+            $('#imageModal').modal('show');
+            $('input[name=locale]').val($(this).data('locale'));
+        });
+    });
+</script>
+{/block}
+
+{block content}
+<div class="col-lg-12">
+
+    <div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title">Import lokalizace</h4>
+                </div>
+                {form importForm}
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input n:name="file">
+                        <input n:name="locale" id="locale-hidden">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-default" data-dismiss="modal">Zavřít</a>
+                    <button type="submit" class="btn btn-primary" name="send">Uložit</button>
+                </div>
+                {/form}
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    {if $presenter->isSuperadmin()}
+        {include ../../forms/addLocaleForm.latte}
+        {include ../../forms/addPhraseForm.latte}
+    {/if}
+
+    {form dictionaryForm}
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-fw fa-th-list"></i> Slovník</h3>
+        </div>
+        <table class="table table-hover table-bordered table-condensed">
+            <tr class="active">
+                <th width="10%">Klíčové slovo</th>
+                <th n:foreach="$locales as $locale">
+                    <span class="label label-warning" style="padding: 5px 10px;">{$locale|upper}</span>
+                    {if $presenter->isSuperadmin()}
+                    <a n:href="deleteLocale!, $locale" class="btn btn-xs btn-danger" title="Smazat tento jazyk"><i class="fa fa-fw fa-trash-o"></i> Smazat</a>
+                    <a href="#" data-locale="{$locale}" class="btn btn-xs pull-right import"><i class="fa fa-fw fa-upload"></i> Importovat {$locale}</a>
+                    <a n:href="export!, $locale" class="btn btn-xs pull-right"><i class="fa fa-fw fa-download"></i> Exportovat {$locale}</a>
+                    {/if}
+                </th>
+            </tr>
+            <tr n:foreach="$dictionaries as $key => $langs">
+                <td style="line-height: 30px;">{$key}</td>
+                <td n:foreach="$locales as $locale">
+                    <div class="input-group">
+                        <input n:name="$key.'_'.$locale" class="form-control input-sm">
+                        <span class="input-group-addon">{$locale}</span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div>
+        <input n:name="send" class="btn btn-primary btn-lg pull-right">
+    </div>
+    {/form}
+</div>
+{/block}

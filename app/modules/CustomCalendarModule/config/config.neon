@@ -1,0 +1,6 @@
+parameters:
+	frontFilterTable:
+		cs:
+			kalendar-k-dotvoreni: CustomCalendar
+	moduleParams:
+		customCalendar:

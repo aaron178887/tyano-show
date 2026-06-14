@@ -1,0 +1,180 @@
+{block title}{$gallery->name} - {include parent}{/block}
+
+{block header}
+<h1><i class="fa fa-fw fa-picture-o"></i> {$gallery->name}</h1>
+<ol class="breadcrumb">
+    <li><i class="fa fa-picture-o"></i> <a n:href="Gallery:default">Galerie</a></li>
+    <li class="active"><i class="fa fa-picture-o"></i> Úprava galerie</li>
+</ol>
+{/block}
+
+{block styles}
+<style>
+
+	#sortable {
+		background-color: #f8f8f8;
+		text-align: center;
+	}
+
+	.thumbnail.gallery-image {
+		display: inline-block;
+		margin: 10px;
+		position: relative;
+		overflow: hidden;
+		width: 160px;
+		height: 160px;
+		cursor: move;
+		word-wrap: break-word;
+		transition: none !important;
+	}
+
+	.caption {
+		position: absolute;
+		top: 0;
+		right: 0;
+		background: rgba(80, 80, 80, 0.75);
+		width: 100%;
+		height: 100%;
+		padding: 2%;
+		display: none;
+		text-align: center;
+		color: #fff !important;
+		z-index: 2;
+		overflow: auto;
+	}
+
+	#spinner {
+		position: fixed;
+		display: none;
+		top: 50%;
+		left: 50%;
+		width: 32px;
+		height: 32px;
+		margin-top: -16px;
+		margin-left: -16px;
+		z-index: 9999999999999;
+		text-align: center;
+	}
+</style>
+	{include datepickerCSS}
+{/block}
+
+{block scripts}
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery-ui-sortable.min.js"></script>
+<script src="{$baseUrl}/{$adminAssetsFolder}/js/jquery.ui.touch-punch.min.js"></script>
+<script>
+
+	$(document).ready(function () {
+/*
+		$(document).on({
+				mouseenter : function () {
+					$(this).find('.caption').fadeIn(250);
+				},
+				mouseleave : function () {
+					$(this).find('.caption').fadeOut(250);
+				}
+		}, '.thumbnail');
+*/
+		$(document).on('click', '.image-caption-trigger', function(e){
+		    e.preventDefault();
+			$(this).parent().find('.caption').fadeToggle(250);
+		});
+
+		$(document).on('click', '.editImage', function(e){
+			e.preventDefault();
+			$('#imageModal').modal('show');
+			var imageElement = this;
+			$('.locale-switch').each(function(){
+				var locale = $(this).data('locale');
+				$('#imageDescription_' + locale).val($(imageElement).data('description_' + locale));
+			});
+			$('#imageID').val($(this).data('id'));
+			$('#editImageView').css('background', "url('" + $(this).data('thumb') + "') no-repeat center center");
+		});
+
+		$('#imageModal').on('shown.bs.modal', function () {
+			$('#imageDescription').focus();
+		})
+
+
+		$(document).on('click', '#saveImage', saveEdit);
+		$(document).on('submit', '#editForm', function(e){
+			e.preventDefault();
+			saveEdit();
+		});
+
+		function saveEdit(){
+			var imgDescription = { };
+			$('.locale-switch').each(function(){
+				var locale = $(this).data('locale');
+				imgDescription[locale] = $('#imageDescription_' + locale).val();
+			});
+			var imgID = $('#imageID').val();
+
+			$.nette.ajax({
+				url: {link editImage!},
+				data: { imageID: imgID, description: imgDescription}
+			}).done(function(result){
+				$('#imageModal').modal('hide');
+			});
+		}
+
+		function setSortable() {
+			$('#sortable').sortable({
+				update: function (event, ui) {
+					var imgs = $(this).sortable('serialize');
+
+					$.nette.ajax({
+						url: {link updateImagesOrder!} + '&' + imgs
+					});
+				}
+			});
+		}
+
+		setSortable();
+
+		$(document).ajaxStart(function(){
+			$('#spinner').show();
+		});
+
+		$(document).ajaxStop(function(){
+			$('#spinner').hide();
+		});
+
+		$(document).ajaxSuccess(function(){
+			setSortable();
+		});
+
+		$(document).on('click', '.ajax-confirm', function(e){
+		    e.preventDefault();
+		    var message = $(this).data('confirm');
+
+		    if ( confirm(message) ) {
+		        $.get($(this).attr('href'), function(data){
+					console.log(data);
+
+					if ( data.snippets ) {
+                        for (var snippet in data.snippets) {
+                            $("#" + snippet).html(data.snippets[snippet]);
+                        }
+                    }
+				});
+            }
+		});
+
+	});
+</script>
+{include datepickerJS}
+{include imagesUpload}
+{/block}
+
+{block content}
+<div class="col-lg-12">
+	<div id="spinner">
+		<img src="{$basePath}/{$adminAssetsFolder}/images/spinner.gif" alt="">
+	</div>
+	{snippetArea galleryForm}
+	{include ../../forms/galleryForm.latte}
+	{/snippetArea}
+</div>
+{/block}
